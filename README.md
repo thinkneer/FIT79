@@ -7,6 +7,8 @@ Open the app: **https://thinkneer.github.io/FIT79/** (once GitHub Pages is switc
 ## What it does
 
 - **Home** shows this week, Monday to Sunday. Today has a blue border. Tap a day to open it.
+- **Every session** starts with a quick tennis-elbow check (0–10) and adjusts the advice on sore days. Every gripping exercise shows an elbow-safe tip, and a 3-stage elbow rehab routine is built in.
+- **Fast bowler:** every session carries short blocks for core, rotation, hamstrings (Nordics), groin (Copenhagen), calves, shoulder and, from month 3, jumps. **Saturday is cricket day**: bowling that builds about 15% a week with a ball counter, and running that goes walk → run-walk → strides → sprints → repeat-sprint overs. Overall goal → **Bowler** shows the balls-per-week chart and elbow trend.
 - **A day** walks you through one step at a time: warm-up → exercise 1 → **Done — next** → exercise 2 → … → cool-down. It remembers where you stopped.
 - **Each exercise** shows sets, reps, rest time, a start/finish drawing, how to do it, and a safer swap if it hurts. Tap a set circle when you finish it and the rest timer starts on its own. Write down the weight you used; next time it shows what you lifted.
 - **Meals** (inside each day) follows the trainer's diet timetable. Lines in blue are protein I added to protect muscle. Tick meals and water glasses as you go.
@@ -23,7 +25,7 @@ Open the app: **https://thinkneer.github.io/FIT79/** (once GitHub Pages is switc
 
 ## Save progress into this repo (one time, on the phone)
 
-Progress is always saved on the phone. To also save it as `progress.json` in this repo (so it syncs between devices and can be reviewed later):
+The app **loads** `progress.json` from this repo automatically every time it opens, on any device, no setup. **Saving** to the repo needs a GitHub key once per device (GitHub doesn't let a website write to a repo without one, and a key published in a public repo is cancelled automatically). The app asks on first open:
 
 1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. Repository access: **Only select repositories → FIT79**.

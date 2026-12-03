@@ -15,14 +15,14 @@
   --bg:#f2f2f7;--card:#fff;--card2:#f7f7fa;--ink:#1c1c1e;--sub:#6b6b70;--line:#e2e2e7;
   --acc:#0a7ad1;--acc2:#075fa3;--accsoft:#e7f2fc;--onacc:#fff;
   --good:#1e9e57;--goodsoft:#e5f6ec;--warn:#c46f00;--warnsoft:#fdf1e1;--bad:#d4342a;--badsoft:#fdeceb;
-  --work:#0a7ad1;--cardio:#d9730d;--active:#1e9e57;--rest:#8e8e93;
+  --work:#0a7ad1;--cardio:#d9730d;--active:#1e9e57;--rest:#8e8e93;--cricket:#7a4fd6;
   --r:16px;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
 }
 [data-theme="dark"]{
   --bg:#000;--card:#1c1c1e;--card2:#242427;--ink:#f2f2f7;--sub:#a1a1a8;--line:#323236;
   --acc:#3a9bea;--acc2:#64b3f2;--accsoft:#0f2a42;--onacc:#fff;
   --good:#34c470;--goodsoft:#123222;--warn:#f0a33a;--warnsoft:#3a2a10;--bad:#ff6259;--badsoft:#3d1614;
-  --work:#3a9bea;--cardio:#f0923a;--active:#34c470;--rest:#8e8e93;--shadow:none;
+  --work:#3a9bea;--cardio:#f0923a;--active:#34c470;--rest:#8e8e93;--cricket:#a98bff;--shadow:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -62,6 +62,11 @@ p{margin:0 0 10px}
 .chip.cardio{color:var(--cardio);background:color-mix(in srgb,var(--cardio) 13%,transparent);border-color:transparent}
 .chip.active{color:var(--active);background:color-mix(in srgb,var(--active) 13%,transparent);border-color:transparent}
 .chip.rest{color:var(--rest);background:color-mix(in srgb,var(--rest) 14%,transparent);border-color:transparent}
+.chip.cricket{color:var(--cricket);background:color-mix(in srgb,var(--cricket) 14%,transparent);border-color:transparent}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.scale button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:17px;cursor:pointer}
+.scale button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bars svg{width:100%;height:auto;display:block}
 .chip.done{color:var(--good);background:var(--goodsoft);border-color:transparent}
 .chip.warn{color:var(--warn);background:var(--warnsoft);border-color:transparent}
 .chip.bad{color:var(--bad);background:var(--badsoft);border-color:transparent}
@@ -251,6 +256,14 @@ const DAY_SHORT = {mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',s
 
 /* end-of-month aims on the way to 79 kg (week -> kg) */
 const AIMS = [[1,103],[4,99],[8,95.5],[12,92],[16,88.5],[20,85],[24,81.5],[26,79]];
+const MONTHS_EXTRA = [
+ {bowl:'Shadow bowling weeks 1–2, then 2 overs at 60–70%',run:'No running yet: brisk incline walk',elbow:'Still holds (isometrics) daily for 2 weeks, then slow lowering 3×/week'},
+ {bowl:'3–5 overs at 70–80%; week 8 easy',run:'Run-walk on the treadmill (1 min jog / 2 min walk)',elbow:'Slow lowering, forearm rotation and grip, 3×/week'},
+ {bowl:'5–6 overs at 80%, plus a short skills day on Wednesday',run:'Run-walk + strides',elbow:'Heavier slow wrist work + farmer carries'},
+ {bowl:'6–7 overs at 80–90%; week 16 easy',run:'Easy runs + 30 m strides',elbow:'Heavier slow wrist work, keep it 3×/week'},
+ {bowl:'Two spells of 4 overs at 80–90%',run:'Sprint repeats 6 × 30 m',elbow:'Keep the routine; it protects you all season'},
+ {bowl:'Two spells of 5 overs at match pace',run:'Bowler repeat sprints: 3 "overs" of 6 × 20 m',elbow:'Keep the routine twice a week'}
+];
 const MONTHS = [
  {m:1,w:'1–4',phase:'Foundation',aim:'99 kg',obj:'Follow the trainer\'s Level 1 plan, learn every exercise, build the habit, hit protein daily.',str:'Trainer Level 1: upper/lower 4×/week, 3 sets of 15 reps, light weights',car:'10 min before each workout; 40 min mixed cardio on Wednesday',diet:'Trainer timetable, about 2,000 kcal and 140 g protein; no sugar drinks, no fried snacks',exp:'Less soreness by week 3, better sleep, stairs feel easier'},
  {m:2,w:'5–8',phase:'Foundation',aim:'95.5 kg',obj:'Add weight to every exercise, longer cardio, 8,000 steps a day. Week 8 is a deload (easy) week.',str:'Trainer Level 1: build to 20 reps, then add weight',car:'10 min before + 10–15 min incline walk after; 40 min on Wednesday',diet:'Same; weigh portions properly',exp:'Weights up 20–40% from week 1; 40 min walk without stopping'},
@@ -313,6 +326,53 @@ const EX = {
  'p-sideplank':{n:'Side plank',s:['2 × 25 s per side','2 × 40 s per side'],r:45,rt:'45 s',bw:1,how:'On one forearm, body in a straight line, hips up. Swap sides.',hurt:'Do it on your knees.'}
 };
 
+/* ---- tennis elbow rehab ---- */
+Object.assign(EX,{
+ 'el-iso':{n:'Wrist extension hold',sub:'Tennis elbow · still hold (isometric)',s:'5 × 30–45 s hold',r:60,rt:'60 s',bw:1,elbow:1,how:'Forearm on your thigh or a bench, palm down, hand past the edge. Lift the back of your hand up against your other hand (or hold a light dumbbell) with the wrist level, at about 7 out of 10 effort. Hold still, do not move the wrist.',hurt:'Pain up to 3 out of 10 is fine and often eases during the holds. If it climbs higher, push with less effort.'},
+ 'el-ecc':{n:'Slow wrist lowering',sub:'Tennis elbow · eccentric',s:'3 × 15',r:60,rt:'60 s',elbow:1,how:'Forearm on a bench, palm down, light dumbbell (start 1–2 kg). Use your other hand to help lift the weight up, then lower it slowly on its own over 3–4 seconds.',hurt:'Up to 3 out of 10 pain is fine. Next morning it should be no worse than usual; if it is, go lighter next time.'},
+ 'el-pronsup':{n:'Forearm rotation',sub:'Tennis elbow · hammer or dumbbell held at one end',s:'3 × 15 each way',r:60,rt:'60 s',bw:1,elbow:1,how:'Forearm on a bench, hold a hammer or a dumbbell by one end. Slowly turn palm up, then palm down. Hold it shorter to make it easier.',hurt:'Hold the handle closer to the weight to make it lighter.'},
+ 'el-grip':{n:'Gentle grip squeeze',sub:'Tennis elbow · soft ball or rolled towel',s:'2 × 20',r:30,rt:'30 s',bw:1,elbow:1,how:'Squeeze a soft ball or rolled towel for 2 seconds, relax for 2 seconds. Keep the wrist straight.',hurt:'Squeeze more gently.'},
+ 'el-heavy':{n:'Heavy slow wrist extension',sub:'Tennis elbow · build strength',s:'3 × 8–12',r:75,rt:'75 s',elbow:1,how:'Forearm on a bench, palm down. Lift the dumbbell up over 3 seconds and lower over 3 seconds, on your own. Add 0.5–1 kg when 3 × 12 feels easy and pain stays at 3 out of 10 or less.',hurt:'Drop back to slow lowering (helped up) for a week.'},
+ 'el-farmer':{n:'Farmer carry',sub:'Grip and core',s:'3 × 30 m',r:60,rt:'60 s',grip:1,elbow:1,how:'Hold a dumbbell in each hand at your sides, stand tall, walk 30 m with short steps. Wrists straight, shoulders down.',hurt:'Use lighter dumbbells or lifting straps.'},
+ /* ---- fast bowler: shoulder ---- */
+ 'sh-er':{n:'Band external rotation',sub:'Shoulder care for bowlers',s:{1:'2 × 15 each arm',3:'3 × 12 each arm, arm at 90°'},r:45,rt:'45 s',bw:1,how:'Elbow tucked at your side, bent to 90°. Pull the band outwards, rotating your forearm away from your belly, then return slowly. From month 3 do it with the upper arm raised to shoulder height.',hurt:'Lighter band, smaller range.'},
+ 'sh-ytw':{n:'Y-T-W raises',sub:'Lying face-down on an incline bench',s:{1:'2 × 6 of each letter',3:'3 × 8 each, 1–2 kg'},r:45,rt:'45 s',bw:1,how:'Chest on an incline bench, arms hanging. Raise your arms into a Y, then a T, then a W, squeezing your shoulder blades together each time. Thumbs up.',hurt:'No weight, smaller range.'},
+ 'sh-pushplus':{n:'Push-up plus',sub:'Hands on a bench',s:{1:'2 × 10',3:'3 × 12'},r:45,rt:'45 s',bw:1,how:'Incline push-up position. At the top, push the floor away a little more so your upper back rounds slightly, then relax. Protects the shoulder blade for bowling.',hurt:'Higher bench.'},
+ /* ---- fast bowler: legs and groin ---- */
+ 'lb-eccurl':{n:'Slow-lowering leg curl',sub:'Hamstring prep for sprinting',s:'2 × 8',r:60,rt:'60 s',how:'On the leg curl machine: curl up with both legs, lower with one leg over 4 seconds. Swap legs each rep.',hurt:'Lighter weight.'},
+ 'lb-nordic':{n:'Nordic hamstring lower',sub:'Best protection against hamstring tears',s:{2:'2 × 4',3:'3 × 5',5:'3 × 6'},r:90,rt:'90 s',bw:1,how:'Kneel on a mat with your heels held (partner, bar or machine pad). Keep your body straight and lower yourself forward as slowly as you can, catch yourself with your hands, push back up.',hurt:'Lower only part of the way, or use a band around your chest for help.'},
+ 'lb-copen':{n:'Copenhagen plank',sub:'Groin strength for the delivery stride',s:{1:'2 × 15 s each side, knee on bench',3:'3 × 20 s each side, knee on bench',5:'3 × 20 s each side, foot on bench'},r:45,rt:'45 s',bw:1,how:'Side plank with your top leg resting on a bench (at the knee, or the foot when stronger) and the bottom leg hanging. Lift your hips so your body is straight. Hold.',hurt:'Knee on bench and shorter holds.'},
+ 'lb-slcalf':{n:'Single-leg calf raise',sub:'Ankles and calves for run-up and landing',s:{1:'2 × 12 each',3:'3 × 15 each',5:'3 × 12 each, holding a dumbbell'},r:45,rt:'45 s',bw:1,how:'Stand on one foot on a step edge, hold a rail lightly. Rise high, lower the heel slowly below the step.',hurt:'Both feet.'},
+ 'lb-bandwalk':{n:'Lateral band walk',sub:'Hips and knees for landing',s:'2 × 12 steps each way',r:30,rt:'30 s',bw:1,how:'Band around your knees or ankles, half-squat, step sideways keeping tension. Knees stay out over your toes.',hurt:'Lighter band.'},
+ /* ---- fast bowler: jumps (only as weight drops) ---- */
+ 'pl-pogo':{n:'Pogo hops',sub:'Only if under about 96 kg with pain-free knees',s:'2 × 10',r:60,rt:'60 s',bw:1,how:'Small quick hops on the balls of your feet, legs nearly straight, quiet landings. If you are above 96 kg or knees ache, do 2 × 10 slow step-downs from a low box instead.',hurt:'Do slow step-downs from a low box instead.'},
+ 'pl-box':{n:'Low box jump',sub:'Step down, never jump down',s:'3 × 5',r:75,rt:'75 s',bw:1,how:'Jump onto a low box (30–40 cm), land softly in a half squat, stand, then step down. If above 96 kg or knees ache, do 3 × 8 slow step-ups instead.',hurt:'Slow step-ups instead.'},
+ 'pl-lateral':{n:'Lateral bound and stick',sub:'Bowler landing control',s:'3 × 5 each side',r:75,rt:'75 s',bw:1,how:'Jump sideways off one leg, land on the other and hold the landing for 2 seconds, knee over toes. Builds the braced front leg you land on when bowling.',hurt:'Smaller jumps, or lateral lunges.'},
+ /* ---- fast bowler: core and rotation ---- */
+ 'co-deadbug':{n:'Dead bug',sub:'Stops your lower back arching',s:{1:'2 × 8 each side',3:'3 × 10 each side'},r:45,rt:'45 s',bw:1,how:'On your back, arms up, knees at 90°. Press your lower back into the floor and slowly lower opposite arm and leg, then swap.',hurt:'Move only the legs.'},
+ 'co-woodchop':{n:'Cable woodchop',sub:'High to low, rope handle',s:'2 × 10 each side',r:45,rt:'45 s',how:'Stand side-on to a high cable, rope in both hands with a loose grip. Pull across your body to the opposite hip, turning through your hips and chest together, then return slowly.',hurt:'Lighter, smaller turn.'},
+ 'co-mbrot':{n:'Med-ball rotational throw',sub:'Rotational power for bowling',s:{2:'2 × 6 each side, 3 kg',3:'3 × 6 each side, 3–4 kg',5:'3 × 8 each side, 4–5 kg'},r:60,rt:'60 s',bw:1,how:'Stand side-on to a wall, ball at your back hip. Turn hard through your hips and throw the ball into the wall, catch, reset. Power comes from the legs and hips, not the arms.',hurt:'Lighter ball, slower.'},
+ 'co-mbslam':{n:'Med-ball overhead slam',sub:'Front-on power',s:'3 × 6',r:60,rt:'60 s',bw:1,how:'Ball overhead, rise onto your toes, then slam it into the floor in front of you, hinging at the hips. Pick it up with a flat back.',hurt:'Lighter ball.'}
+});
+/* elbow-safe notes on gripping exercises (tennis elbow) */
+const ELNOTE={
+ 'chest-press':'Hold the handles without squeezing hard; a neutral (palms facing) grip on dumbbells is kinder.',
+ 'machine-fly':'Push with your forearms against the pads where the machine allows; grip loosely.',
+ 'lat-pulldown':'Use lifting straps or a neutral V-handle, thumbs over the bar, and don\'t squeeze. This is the exercise most likely to irritate it.',
+ 'db-deadlift':'Use lifting straps so your forearm doesn\'t have to grip hard.',
+ 'raises':'Very light, wrist straight, loose grip.',
+ 'preacher-curl':'Light and slow; stop the set if the elbow passes 3 out of 10.',
+ 'triceps-dips':'Neutral handles, loose grip.',
+ 'side-bend':'Hold the dumbbell in your pain-free hand only, or hug a plate to your chest instead.',
+ 'p-chest':'Neutral grip dumbbells, loose grip.','p-lat':'Straps or V-handle, thumbs over the bar.','p-shpress':'Neutral grip (palms facing).','p-row':'Use straps or a neutral handle.',
+ 'p-curl':'Do hammer curls (palms facing) instead of regular curls.','p-rdl':'Use lifting straps.','p-csrow':'Use straps, neutral grip.','p-pullup':'Neutral-grip handles if the machine has them.',
+ 'p-incline':'Neutral grip dumbbells.','p-machpress':'Neutral handles if available.','p-facepull':'Loose grip on the rope.','p-goblet':'Hold the dumbbell by cupping it against your chest, not gripping.',
+ 'p-stepup':'Months 5–6: use straps or skip the dumbbells if the elbow complains.','el-farmer':'Straps are fine here when the elbow is sore.'
+};
+const GRIPPY=['lat-pulldown','db-deadlift','preacher-curl','side-bend','chest-press','p-lat','p-row','p-curl','p-rdl','p-csrow','p-pullup','p-chest','p-shpress','p-incline','p-goblet','el-farmer'];
+Object.keys(ELNOTE).forEach(k=>{if(EX[k])EX[k].el=ELNOTE[k]});
+GRIPPY.forEach(k=>{if(EX[k])EX[k].grip=1});
+
 /* sessions */
 const SESS = {
  upper:{n:'Upper Body',tag:'Trainer Day 1',type:'work',ex:['chest-press','machine-fly','lat-pulldown','db-deadlift','raises','preacher-curl','triceps-dips']},
@@ -324,11 +384,13 @@ const SESS = {
  l1:{n:'Lower 1',tag:'Legs and core',type:'work',ex:['p-legpress','p-rdl','p-stepup','p-legcurl','p-calf','p-pallof']},
  u2:{n:'Upper 2',tag:'Chest, back, shoulders',type:'work',ex:['p-incline','p-csrow','p-pullup','p-machpress','p-facepull','p-pushup']},
  l2:{n:'Lower 2',tag:'Legs and core',type:'work',ex:['p-goblet','p-hipthrust','p-legext','p-backext','p-plank','p-sideplank']},
- satcardio:{n:'Cardio',tag:'Steady walk or intervals',type:'cardio'}
+ satcardio:{n:'Cardio',tag:'Steady walk or intervals',type:'cardio'},
+ cricket:{n:'Cricket day',tag:'Bowling + running',type:'cricket'},
+ skills:{n:'Bowling skills',tag:'Technique, strides, mobility',type:'cricket'}
 };
 const WEEKPLAN = {
- L1:{mon:'upper',tue:'lower',wed:'cardioabs',thu:'upper',fri:'lower',sat:'active',sun:'rest'},
- P2:{mon:'u1',tue:'l1',wed:'active',thu:'u2',fri:'l2',sat:'satcardio',sun:'rest'}
+ L1:{mon:'lower',tue:'upper',wed:'cardioabs',thu:'lower',fri:'upper',sat:'cricket',sun:'rest'},
+ P2:{mon:'l1',tue:'u1',wed:'skills',thu:'l2',fri:'u2',sat:'cricket',sun:'rest'}
 };
 
 /* meals: trainer timetable, with protein added (marked "add") */
@@ -360,7 +422,7 @@ const DINNER = {
  sat:{f:'1 chapati, mixed vegetables, fresh salad',add:'Paneer tikka, 100 g low-fat paneer'},
  sun:{f:'Small bowl moong dal khichdi (30 g rice + 30 g dal), fresh salad',add:'Grilled chicken or fish, 150 g'}
 };
-function mealsFor(dk, gymDay){
+function mealsFor(dk, gymDay, cricket){
   const L = [
    {id:'wake',t:'6:30–7:00 am',n:'Wake up',f:'Warm water with half a lemon and 1 spoon honey'},
    {id:'bf',t:'8:30–9:00 am',n:'Breakfast',f:'Green tea + '+BREAK[dk].f,add:BREAK[dk].add},
@@ -372,6 +434,7 @@ function mealsFor(dk, gymDay){
    L.push({id:'pre',t:'Before workout',n:'Pre-workout',f:'1–2 bananas'});
    L.push({id:'post',t:'Within 1 hour after',n:'Post-workout',f:'',add:'1 scoop whey in water, or 200 g hung curd, or 4 boiled egg whites'});
   }
+  if (cricket) L.push({id:'hyd',t:'During cricket',n:'Hydration',f:'',add:'1 L water with a pinch of salt and half a lemon, sipped through the session (more in the heat)'});
   L.push({id:'dinner',t:'8:00–9:00 pm',n:'Dinner',f:DINNER[dk].f+'. No potato.',add:DINNER[dk].add});
   L.push({id:'sleep',t:'Before sleep',n:'Before bed',f:'1 glass skimmed milk (250 ml)'});
   return L;
@@ -379,9 +442,9 @@ function mealsFor(dk, gymDay){
 
 /* ================= STATE ================= */
 const KEY = 'roadto79.v1';
-const BLANK = {v:1,updated:0,weights:[],log:{},lastKg:{},habits:{},meals:{},water:{},planMode:'auto',theme:null,sync:{owner:'thinkneer',repo:'FIT79',path:'progress.json',token:''}};
+const BLANK = {v:1,updated:0,weights:[],log:{},lastKg:{},habits:{},meals:{},water:{},elbow:{},balls:{},planMode:'auto',theme:null,sync:{owner:'thinkneer',repo:'FIT79',path:'progress.json',token:'',later:0}};
 let S = (()=>{try{return Object.assign({},BLANK,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return Object.assign({},BLANK)}})();
-S.sync = Object.assign({},BLANK.sync,S.sync||{});
+S.sync = Object.assign({},BLANK.sync,S.sync||{}); ['elbow','balls'].forEach(k=>{if(!S[k])S[k]={}});
 function save(push=true){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(push) queueSync();}
 
 /* ================= DATES ================= */
@@ -402,6 +465,7 @@ const TODAY = ()=>new Date();
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IC = {
+ cricket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 5.2c2 3.8 2 9.8 0 13.6M15.8 5.2c-2 3.8-2 9.8 0 13.6"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>',
@@ -440,45 +504,95 @@ function statusFor(isoD,kg){const d=+(kg-aimOn(isoD)).toFixed(1);return d<=-0.5?
 function todayW(){const t=iso(TODAY());return S.weights.find(x=>x.d===t)}
 function aimFor(w){for(let i=1;i<AIMS.length;i++){const [w1,k1]=AIMS[i-1],[w2,k2]=AIMS[i];if(w<=w2)return +(k1+(k2-k1)*(w-w1)/(w2-w1)).toFixed(1)}return GOAL_KG}
 function parseSets(s){const m=/^(\d+)\s*×\s*(.+)$/.exec(s);return m?{n:+m[1],reps:m[2]}:{n:parseInt(s)||2,reps:s}}
-function exSets(e,w){const s=Array.isArray(e.s)?e.s[monthOf(w)<=4?0:1]:e.s;const p=parseSets(s);if(isDeload(w))p.n=Math.max(1,Math.ceil(p.n/2));return p}
-function gymDayFor(d){const w=weekOf(d);const sid=WEEKPLAN[phaseOf(w)][dayKey(d)];return SESS[sid].type==='work'||SESS[sid].type==='cardio'}
+function pickS(s,w){const m=monthOf(w);if(Array.isArray(s))return s[m<=4?0:1];if(s&&typeof s==='object'){let best=null;Object.keys(s).map(Number).sort((a,b)=>a-b).forEach(k=>{if(k<=m)best=s[k]});return best||s[Object.keys(s).map(Number).sort((a,b)=>a-b)[0]]}return s}
+function exSets(e,w){const s=pickS(e.s,w);const p=parseSets(s);if(isDeload(w))p.n=Math.max(1,Math.ceil(p.n/2));return p}
+function sidFor(d){return WEEKPLAN[phaseOf(weekOf(d))][dayKey(d)]}
+function gymDayFor(d){const ty=SESS[sidFor(d)].type;return ty==='work'||ty==='cardio'||ty==='cricket'}
+function mealsForDate(d){return mealsFor(dayKey(d),gymDayFor(d),SESS[sidFor(d)].type==='cricket')}
+function weekBalls(w){let n=0;DAY_KEYS.forEach(k=>{n+=+(S.balls[iso(dateFor(k,w))]||0)});return n}
 
 /* ================= STEPS FOR A DAY ================= */
+function elbowPhase(w){return w<=2?1:w<=8?2:3}
+function bowlPlan(w,skills){
+  const dl=isDeload(w); let b, d;
+  if(w<=2){b=0;d='Shadow bowling: 3 sets of 6 run-ups and full actions without a ball at 50–60%. Land tall on a braced front leg, eyes on the target, follow through.'}
+  else if(w<=4){b=12;d='2 overs at 60–70% pace, then 6 shadow actions. Smooth run-up, same front-foot landing every ball.'}
+  else if(w<=6){b=21;d='3–4 overs at about 70%. Rhythm over pace.'}
+  else if(w<=8){b=dl?12:27;d=dl?'Deload week: 2 easy overs only.':'4–5 overs at 70–80%.'}
+  else if(w<=12){b=33;d='5–6 overs at about 80%, in one spell.'}
+  else if(w<=16){b=dl?18:39;d=dl?'Deload week: 3 easy overs only.':'6–7 overs at 80–90%, in two spells with 10 min rest.'}
+  else if(w<=20){b=45;d='Two spells of 4 overs at 80–90%, with 10–15 min between, like a match.'}
+  else {b=dl?24:57;d=dl?'Deload week: 4 easy overs only.':'Two spells of 5 overs at match pace, 15 min between.'}
+  if(skills){b=w<=8?0:Math.round(b/2/6)*6;d=w<=8?'Shadow bowling 3 × 6 at 60%, focus on one thing: run-up rhythm, front-foot landing or follow-through.':'Technique session: about '+(b/6)+' overs at 70%, one focus at a time (run-up, landing, release). No max-effort balls.'}
+  return {b,d};
+}
+function runPlan(m,skills){
+  if(skills) return {k:'cardio',n:'Strides',mins:m<=3?'4 × 20 m':'6 × 20 m',d:'Smooth, fast-but-relaxed runs at 70–80%, walk back between. On a treadmill: 15 s quick / 45 s walk.'};
+  return [
+   {k:'cardio',n:'Brisk incline walk',mins:'20 min',d:'No running yet at this weight: 5.5 km/h, incline 6–8%. This protects knees, shins and back while the first kilos come off.'},
+   {k:'cardio',n:'Run-walk',mins:'8 rounds',d:'Treadmill: 1 min easy jog (7–8 km/h) + 2 min brisk walk. If knees or shins ache, do a 25 min brisk incline walk instead.'},
+   {k:'cardio',n:'Run-walk + strides',mins:'10 rounds',d:'1 min run (8–9 km/h) + 1 min walk, then 4 × 20 m strides at 70% (treadmill: 15 s quick / 45 s walk).'},
+   {k:'cardio',n:'Easy run + strides',mins:'2 × 8 min',d:'2 × 8 min easy run with 2 min walk between, then 6 × 30 m strides at 80%.'},
+   {k:'cardio',n:'Sprint repeats',mins:'6 × 30 m',d:'6 × 30 m at 90%, walk back between. Then 10 min easy run.'},
+   {k:'cardio',n:'Bowler repeat sprints',mins:'3 "overs"',d:'3 sets of 6 × 20 m sprints, 30 s between sprints, 3 min between sets: like bowling a spell.'}
+  ][Math.min(m,6)-1];
+}
 function buildSteps(d){
-  const w=weekOf(d), m=monthOf(w), ph=phaseOf(w), dk=dayKey(d), sid=WEEKPLAN[ph][dk], S0=SESS[sid], T=TREAD[m-1], steps=[];
+  const w=weekOf(d), m=Math.min(monthOf(w),6), ph=phaseOf(w), dk=dayKey(d), sid=WEEKPLAN[ph][dk], S0=SESS[sid], T=TREAD[m-1], steps=[], ep=elbowPhase(w);
+  const isUpper=['upper','u1','u2'].includes(sid), isLower=['lower','l1','l2'].includes(sid);
+  const pain={k:'pain',n:'Elbow check'};
   const warm={k:'warm',n:'Warm-up',sub:'About 15 minutes',items:[
      {n:'10 min cardio',d:'Treadmill, cross-trainer or cycling. Treadmill this month: '+T.sp+', incline '+T.inc+'.'},
      {n:'Mobility round',d:'Arm circles ×10, hip circles ×10, bodyweight squats to a bench ×10, glute bridges ×10, band pull-aparts ×15, cat–cow ×8.'},
+     {n:'Bowler mobility',d:'Open-book chest rotations ×8 each side, hip 90/90 switches ×8, leg swings ×10 each way.'},
      {n:'2 light warm-up sets',d:'Of the first exercise: 8 reps at half your working weight, then 5 reps at three-quarters.'}]};
   const cool={k:'cool',n:'Cool-down',sub:'5–8 minutes',items:[
      {n:'3–5 min slow walk',d:'Until your breathing settles.'},
-     {n:'Full-body stretch',d:'30 s each side, no bouncing: quads (hold a rail), hamstrings (heel on a low bench), hip flexors (half-kneeling), chest (doorway), lats (hands on a bench, sit hips back), calves (against a wall).'}]};
+     {n:'Full-body stretch',d:'30 s each side, no bouncing: quads, hamstrings, hip flexors (half-kneeling), chest (doorway), lats, calves.'},
+     {n:'Forearm stretch',d:'Arm straight, palm down, gently bend the wrist down with the other hand. 2 × 30 s each arm. Easy on the sore side.'}]};
+  const cwarm={k:'warm',n:'Bowler warm-up',sub:'About 12 minutes',items:[
+     {n:'5 min easy jog or brisk walk',d:'Month 1: brisk walk only.'},
+     {n:'Leg swings and walking lunges with a twist',d:'Leg swings ×10 each way, then 8 lunges each side turning your chest over the front knee.'},
+     {n:'Open-book rotations and arm circles',d:'×8 each side; then band pull-aparts ×15.'},
+     {n:'A-skips and high knees',d:'2 × 15 m each, light and quick. Month 1: marching instead.'},
+     {n:'3 build-up run-ups',d:'At 50%, 60%, 70% pace, with a full action.'}]};
+  const elbowEx = ()=>{ if(S0.type==='rest'||S0.type==='active') return [];
+     if(ep===1) return ['el-iso'];
+     const day3 = isUpper || sid==='cricket';
+     if(!day3) return [];
+     return ep===2 ? ['el-ecc','el-pronsup','el-grip'] : (isUpper?['el-heavy','el-pronsup','el-farmer']:['el-heavy','el-pronsup']); };
+  const plyo = m>=5?'pl-lateral':m===4?'pl-box':m===3?'pl-pogo':null;
   if (S0.ex){
-    steps.push(warm);
+    steps.push(pain, warm);
+    if (isLower && plyo && ph==='P2') steps.push({k:'ex',id:plyo});
     S0.ex.forEach(id=>steps.push({k:'ex',id}));
+    if (isUpper) ['sh-er','sh-ytw','sh-pushplus'].forEach(id=>steps.push({k:'ex',id}));
+    if (isLower) (m===1?['lb-eccurl','lb-copen','lb-slcalf']:m===2?['lb-nordic','lb-copen','lb-slcalf','lb-bandwalk']:['lb-nordic','lb-copen','lb-slcalf']).forEach(id=>steps.push({k:'ex',id}));
+    elbowEx().forEach(id=>steps.push({k:'ex',id}));
     if (ph==='L1' && m>=2) steps.push({k:'cardio',n:'Incline walk',mins:'10–15 min',d:'Treadmill '+T.sp+', incline '+T.inc+'. Month 2 addition from the plan.'});
     if (sid==='u1'||sid==='u2') steps.push({k:'cardio',n:'Incline treadmill walk',mins:(m<=4?'20':'25')+' min',d:T.sp+', incline '+T.inc+'. Don\'t hold the handrails; lower the incline instead.'});
     if (sid==='l1') steps.push({k:'cardio',n:'Stationary bike, easy',mins:(m<=4?'15':'20')+' min',d:'Steady pace, you can still talk.'});
-    if (sid==='l2') steps.push(m<=4?{k:'cardio',n:'Incline walk',mins:'20 min',d:T.sp+', incline '+T.inc+'.'}:{k:'cardio',n:'Bike intervals',mins:'20 min',d:isDeload(w)?'Deload week: easy pace, no intervals.':'6 rounds of 30 s hard / 90 s easy, then easy riding to 20 min. Hard = you can say only a few words.'});
+    if (sid==='l2') steps.push(m<=4?{k:'cardio',n:'Incline walk',mins:'20 min',d:T.sp+', incline '+T.inc+'.'}:{k:'cardio',n:'Bike intervals',mins:'20 min',d:isDeload(w)?'Deload week: easy pace, no intervals.':'6 rounds of 30 s hard / 90 s easy, then easy riding to 20 min.'});
     steps.push(cool);
   } else if (sid==='cardioabs'){
+    steps.push(pain);
     steps.push({k:'cardio',n:'Treadmill',mins:'10 min',d:T.sp+', incline '+T.inc+'.'});
     steps.push({k:'cardio',n:'Cross-trainer',mins:'15 min',d:'Steady: breathing harder but able to talk.'});
     steps.push({k:'cardio',n:'Cycling',mins:'15 min',d:'Same steady pace.'});
-    ['crunch','leg-raise','side-bend'].forEach(id=>steps.push({k:'ex',id}));
+    ['crunch','leg-raise','side-bend','p-pallof','co-deadbug',m>=2?'co-mbrot':'co-woodchop'].forEach(id=>steps.push({k:'ex',id}));
+    elbowEx().forEach(id=>steps.push({k:'ex',id}));
     steps.push(cool);
-  } else if (sid==='satcardio'){
-    const n = m>=6?10:m===5?8:6;
-    if (m<=3) steps.push({k:'cardio',n:'Steady cardio',mins:'40 min',d:'Incline walk ('+T.sp+', '+T.inc+') or cross-trainer at a pace where you can talk in full sentences.'});
-    else { steps.push({k:'cardio',n:'Warm-up walk',mins:'10 min',d:'Easy pace.'});
-      steps.push({k:'cardio',n:'Bike intervals',mins:n+' rounds',d:isDeload(w)?'Deload week: ride easy for 15 min instead.':'Each round: 30 s hard, 90 s easy. Hard = you can say only a few words.'});
-      steps.push({k:'cardio',n:'Steady walk',mins:'20 min',d:T.sp+', incline '+T.inc+'.'}); }
+  } else if (sid==='cricket'||sid==='skills'){
+    const sk=sid==='skills', bp=bowlPlan(w,sk);
+    steps.push(pain, cwarm, {k:'bowl',n:sk?'Bowling technique':'Bowling',b:bp.b,d:bp.d});
+    const rp=runPlan(m,sk); steps.push(rp);
+    if(!sk) (m===1?['p-pallof']:m===2?['co-mbrot','co-deadbug']:['co-mbrot','co-mbslam']).forEach(id=>steps.push({k:'ex',id}));
+    else steps.push({k:'list',n:'Mobility',sub:'10 min · hold or repeat slowly',items:[{n:'Open-book rotations',d:'10 each side'},{n:'Hip 90/90 switches',d:'10'},{n:'Half-kneeling hip flexor stretch',d:'45 s each side, squeeze the back glute'},{n:'Hamstring stretch',d:'45 s each side'},{n:'Calf stretch',d:'45 s each side'}]});
+    elbowEx().forEach(id=>steps.push({k:'ex',id}));
     steps.push(cool);
   } else if (sid==='active'){
-    steps.push({k:'cardio',n:'Easy outdoor walk',mins:ph==='L1'?'45–60 min':'30–45 min',d:'Relaxed pace. You should finish feeling fresher than when you started.'});
-    steps.push({k:'list',n:'Stretching routine',sub:'15 min · hold each 30–45 s, breathe slowly',items:[
-      {n:'Child\'s pose',d:''},{n:'Cat–cow',d:'10 slow reps'},{n:'Hip flexor stretch',d:'Each side'},{n:'Lying hamstring stretch',d:'With a towel, each side'},
-      {n:'Figure-4 glute stretch',d:'Each side'},{n:'Doorway chest stretch',d:''},{n:'Neck side stretch',d:'Each side'},{n:'Calf stretch on a step',d:'Each side'}]});
+    steps.push({k:'cardio',n:'Easy outdoor walk',mins:'30–45 min',d:'Relaxed pace. You should finish feeling fresher than when you started.'});
+    steps.push({k:'list',n:'Stretching routine',sub:'15 min · hold each 30–45 s',items:[{n:'Child\'s pose',d:''},{n:'Cat–cow',d:'10 slow reps'},{n:'Hip flexor stretch',d:'Each side'},{n:'Hamstring stretch',d:'Each side'},{n:'Doorway chest stretch',d:''},{n:'Forearm stretch',d:'Each arm'}]});
   } else {
     steps.push({k:'rest',n:'Complete rest day',items:[
       {n:'No gym, no planned cardio',d:'Normal daily movement is fine, a short relaxed walk too.'},
@@ -531,7 +645,7 @@ function renderHome(){
     <div class="grow"><h3 style="margin:0">${esc(ses.n)}</h3><div class="muted small">${esc(ses.tag)} · ${steps.length} step${steps.length>1?'s':''}</div></div></div>
     <div style="margin-top:12px" class="row">
       <button class="btn grow" onclick="event.stopPropagation();go('#/day/${tIso}')">${st==='done'?'View — done '+IC.check:st==='part'?'Continue at step '+(cur+1):'Start'}</button>
-      <button class="btn sec" onclick="event.stopPropagation();go('#/day/${tIso}/meals')">${IC.food} ${mealCount(tIso)}/${mealsFor(tk,gymDayFor(t)).length}</button>
+      <button class="btn sec" onclick="event.stopPropagation();go('#/day/${tIso}/meals')">${IC.food} ${mealCount(tIso)}/${mealsForDate(t).length}</button>
     </div></div>`;
   const lw=sortedW().slice(-1)[0];
   h+=`<div class="card" id="wcard"><div class="row"><div class="grow"><h3 style="margin:0">Update weight</h3><div class="muted small">${lw?`Last: ${lw.kg.toFixed(1)} kg on ${fmtDate(fromIso(lw.d))}`:'Whenever you weigh. Best in the morning, before food.'}</div></div><button class="btn sec sm" onclick="go('#/goal/tracker')">History</button></div>
@@ -551,6 +665,7 @@ function renderHome(){
     <button class="qbtn" onclick="go('#/goal/tracker')"><span>Log weight</span><b>${kg.toFixed(1)} kg</b></button>
     <button class="qbtn" onclick="go('#/goal/tracker')"><span>Habits today</span><b>${hc}/${HABITS.length}</b></button>
   </div>`;
+  if(!S.sync.token && !S.sync.later) h=h.replace('<div class="fade">',`<div class="fade"><div class="card" style="margin-top:14px;border:2px solid var(--acc)"><h3>${IC.sync.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;color:var(--acc)"')} Save everything to your repo</h3><p class="small muted">One-time step on this device: paste your GitHub key and every workout, weight and meal saves to thinkneer/FIT79 automatically.</p><div class="row"><button class="btn grow" onclick="openInfo();setTimeout(()=>{const e=document.getElementById('syT');e&&e.scrollIntoView({block:'center'});e&&e.focus()},150)">Connect now</button><button class="btn sec" onclick="S.sync.later=1;save(false);renderHome()">Later</button></div></div>`);
   h+=syncLine()+`</div>`;
   $('#view').innerHTML=h;
 }
@@ -563,7 +678,7 @@ function renderDay(isoS, tab){
      <div class="row"><div class="grow"><span class="chip ${ses.type}">${esc(ses.tag)}</span><h2 style="margin-top:8px">${esc(ses.n)}</h2>
      <div class="muted small">Week ${w} · Month ${Math.min(m,6)}${ph==='L1'?' · Trainer Level 1':' · Months 3–6 plan'}</div></div></div>
      <div class="seg" style="margin-top:12px"><button class="${tab==='workout'?'on':''}" onclick="go('#/day/${isoS}')">${ses.type==='rest'?'Today':'Workout'}</button><button class="${tab==='meals'?'on':''}" onclick="go('#/day/${isoS}/meals')">Meals</button></div></div>`;
-  if (tab==='meals'){ h+=mealsView(isoS,dk,gymDayFor(d)); $('#view').innerHTML=h+'</div>'; return; }
+  if (tab==='meals'){ h+=mealsView(isoS,d); $('#view').innerHTML=h+'</div>'; return; }
   if (isDeload(w) && ses.type!=='rest') h+=`<div class="banner warn"><b>Deload week.</b> Same exercises, half the sets, 10–20% lighter weights, no intervals. Let your body catch up.</div>`;
   const steps=buildSteps(d), l=L(isoS);
   if (l.cur>=steps.length) l.cur=steps.length-1;
@@ -578,14 +693,37 @@ function renderDay(isoS, tab){
       <button class="btn ${last?'good':''}" onclick="doneStep('${isoS}',${i},${steps.length})">${last?(ses.type==='rest'?'Mark rest day done':'Finish '+(ses.type==='active'?'day':'workout')):'Done — next'} ${last?IC.check:IC.chev.replace('class="chev"','style="width:20px;height:20px"')}</button></div>`;
   $('#view').innerHTML=h+'</div>';
 }
+function painToday(isoS){const v=S.elbow[isoS];return v===undefined?null:+v}
+function painMsg(v){if(v===null)return '';return v<=3?`<div class="banner good small"><b>${v}/10: good to train.</b> Normal plan today.</div>`:v<=5?`<div class="banner warn small"><b>${v}/10: train smart.</b> Use straps or a neutral grip, go lighter on gripping exercises, keep elbow work gentle. Stop a set if it passes 3/10.</div>`:`<div class="banner bad small"><b>${v}/10: flare day.</b> Skip heavy gripping, bowl shadow only, and do still holds for the elbow instead of the other elbow exercises. If it stays this high for a week, or you get numbness or night pain, see a physiotherapist.</div>`}
 function stepView(isoS,s,i,steps,w){
   const l=L(isoS);
+  if (s.k==='pain'){
+    const v=painToday(isoS);
+    let h=`<div class="kicker">Before you start</div><h2>Elbow check</h2><p class="muted">How does your tennis elbow feel right now? 0 = no pain, 10 = worst. The app adjusts today's advice.</p><div class="scale">`;
+    for(let k=0;k<=10;k++) h+=`<button class="${v===k?'on':''}" onclick="setPain('${isoS}',${k})" aria-label="Pain ${k}">${k}</button>`;
+    return h+`</div>${painMsg(v)}`;
+  }
+  if (s.k==='bowl'){
+    const v=S.balls[isoS]||'', wk=weekOf(fromIso(isoS)), tw=weekBalls(wk), lw=weekBalls(wk-1), p=painToday(isoS);
+    let h=`<div class="kicker">Bowling</div><h2>${esc(s.n)}</h2><div class="pills"><div class="pill"><b>${s.b?s.b:'0'}</b><span>balls today</span></div><div class="pill"><b>${s.b?Math.round(s.b/6*10)/10:'Shadow'}</b><span>${s.b?'overs':'only'}</span></div></div>`;
+    if(p!==null&&p>=6) h+=`<div class="banner bad small"><b>Elbow flare:</b> shadow bowling only today.</div>`;
+    h+=`<p>${esc(s.d)}</p><details class="hurt" style="background:var(--accsoft)"><summary style="color:var(--acc)">Only the gym today? ›</summary><p>Shadow bowling run-ups in a clear lane (3 × 6 at 60–70%), then med-ball bowling-action throws into a wall (2–3 kg, 3 × 6). Count each throw as a ball.</p></details>
+      <div class="kg"><span class="small" style="flex:1"><b>Balls bowled today</b><br><span class="muted tiny">This week ${tw}${lw?` · last week ${lw}`:''}</span></span><button class="step" onclick="bumpBalls('${isoS}',-6)">−6</button><input inputmode="numeric" id="ballIn" value="${esc(v)}" placeholder="0" oninput="setBalls('${isoS}',this.value)"><button class="step" onclick="bumpBalls('${isoS}',6)">+6</button></div>`;
+    if(lw&&tw>lw*1.15) h+=`<div class="banner warn small">That's more than 15% above last week (${lw} balls). Big jumps in bowling load are the main cause of bowler back injuries; keep the rest of this week light.</div>`;
+    h+=`<p class="tiny muted">Rules: add no more than about 15% balls a week, never bowl 3 days in a row, and stop if your lower back hurts on one side.</p>`;
+    return h;
+  }
   if (s.k==='ex'){
     const e=EX[s.id], p=exSets(e,w), exNo=steps.filter(x=>x.k==='ex').indexOf(s)+1, exTot=steps.filter(x=>x.k==='ex').length;
     const sets=l.sets[s.id]||[], last=S.lastKg[s.id];
     let h=`<div class="kicker">Exercise ${exNo} of ${exTot}</div><h2>${esc(e.n)}</h2>${e.sub?`<div class="muted small">${esc(e.sub)}</div>`:''}
       <div class="pills"><div class="pill"><b>${p.n}</b><span>sets</span></div><div class="pill"><b>${esc(p.reps)}</b><span>reps / time</span></div><div class="pill"><b>${esc(e.rt)}</b><span>rest</span></div></div>`;
+    const pv=painToday(isoS);
+    if (e.elbow && pv!==null && pv>=6 && s.id!=='el-iso') h+=`<div class="banner bad small"><b>Elbow flare day:</b> skip this and do 5 × 30–45 s wrist extension holds instead.</div>`;
+    else if (e.grip && pv!==null && pv>=6) h+=`<div class="banner bad small"><b>Elbow flare day:</b> use straps and the lightest option, or skip this one today.</div>`;
+    else if (e.grip && pv!==null && pv>=4) h+=`<div class="banner warn small"><b>Elbow ${pv}/10:</b> straps or neutral grip, go lighter, stop the set if it passes 3/10.</div>`;
     if (e.fig && FIGS[e.fig]) h+=`<div class="fig">${FIGS[e.fig]}</div>`;
+    if (e.el) h+=`<div class="banner info small"><b>Tennis elbow:</b> ${esc(e.el)}</div>`;
     h+=`<p>${esc(e.how)}</p><details class="hurt"><summary>If it hurts ›</summary><p>${esc(e.hurt)} Sharp or joint pain means stop this exercise for today.</p></details>
       <div class="small muted">Tap each set when you finish it. The rest timer starts by itself.</div><div class="sets">`;
     for(let k=0;k<p.n;k++) h+=`<button class="set${sets[k]?' on':''}" onclick="tapSet('${isoS}','${s.id}',${k},${p.n},${e.r})">${sets[k]?IC.check.replace('<svg','<svg style="width:24px;height:24px"'):`<span>${k+1}<small>set</small></span>`}</button>`;
@@ -599,7 +737,7 @@ function stepView(isoS,s,i,steps,w){
       <button class="btn sec full" onclick="startTimerFor('${esc(s.mins)}','${esc(s.n)}')">Start a ${esc(s.mins.split(' ')[0])} min timer</button>`;
   }
   const items=s.items.map((it,j)=>{const on=(l.items[i]||{})[j];return `<button class="check${on?' on':''}" onclick="tapItem('${isoS}',${i},${j})"><span class="box">${IC.check}</span><span class="t"><b>${esc(it.n)}</b>${it.d?`<span class="small muted">${esc(it.d)}</span>`:''}</span></button>`}).join('');
-  const kick={warm:'Before you start',cool:'Last step',list:'Recovery',rest:'Rest day'}[s.k];
+  const kick={warm:'Before you start',cool:'Last step',list:'Mobility',rest:'Rest day'}[s.k];
   return `<div class="kicker">${kick}</div><h2>${esc(s.n)}</h2>${s.sub?`<div class="muted small">${esc(s.sub)}</div>`:''}<div class="checks">${items}</div>`;
 }
 function finishView(isoS,steps,d){
@@ -612,8 +750,8 @@ function finishView(isoS,steps,d){
     <div class="row" style="margin-top:14px"><button class="btn sec grow" onclick="reviewDay('${isoS}')">See steps again</button><button class="btn grow" onclick="go('#/day/${isoS}/meals')">${IC.food} Today's meals</button></div>
     <button class="btn sec full" style="margin-top:10px" onclick="go('#/')">Back to home</button></div>`;
 }
-function mealsView(isoS,dk,gym){
-  const ms=mealsFor(dk,gym), mm=S.meals[isoS]||{}, wc=S.water[isoS]||0;
+function mealsView(isoS,d){
+  const ms=mealsForDate(d), mm=S.meals[isoS]||{}, wc=S.water[isoS]||0;
   let h=`<div class="banner info small">Your trainer's timetable. <b style="color:var(--acc)">Blue lines</b> are protein added to protect muscle (about 2,000 kcal and 140 g protein a day). Max 3 tsp oil a day. No potato, no junk food.</div><div class="checks">`;
   ms.forEach(x=>{const on=mm[x.id];h+=`<button class="check${on?' on':''}" onclick="tapMeal('${isoS}','${x.id}')"><span class="box">${IC.check}</span><span class="t"><span class="time">${esc(x.t)} · ${esc(x.n)}</span>${x.f?`<b>${esc(x.f)}</b>`:''}${x.add?`<span class="add">+ ${esc(x.add)}</span>`:''}</span></button>`});
   h+=`</div><div class="card"><h3>Water <span class="muted small">${(wc*0.25).toFixed(2).replace(/\.?0+$/,'')} of 3.5 L</span></h3><div class="water">`;
@@ -624,6 +762,9 @@ function mealsView(isoS,dk,gym){
 }
 
 /* ===== day actions ===== */
+function setPain(isoS,v){S.elbow[isoS]=v;save();buzz();const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc)}
+function setBalls(isoS,v){v=parseInt(v)||0;S.balls[isoS]=Math.max(0,v);save()}
+function bumpBalls(isoS,dv){const i=$('#ballIn');const v=Math.max(0,(parseInt(i.value)||0)+dv);i.value=v;setBalls(isoS,v);const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc)}
 function jump(isoS,j){const l=L(isoS);l.cur=j;save(false);renderDay(isoS,'workout');window.scrollTo({top:0,behavior:'smooth'})}
 function toggleList(){const e=$('#steplist');e.style.display=e.style.display==='none'?'flex':'none'}
 function doneStep(isoS,i,n){const l=L(isoS);if(!l.t0)l.t0=Date.now();l.done[i]=true;
@@ -636,7 +777,7 @@ function tapSet(isoS,id,k,n,rest){const l=L(isoS);if(!l.t0)l.t0=Date.now();const
 function setKg(isoS,id,v){v=String(v).replace(',','.').trim();const l=L(isoS);l.kg[id]=v;if(v)S.lastKg[id]=v;save()}
 function bumpKg(isoS,id,dv){const inp=$('#kgIn');let v=parseFloat(String(inp.value).replace(',','.'))||0;v=Math.max(0,+(v+dv).toFixed(1));inp.value=v;setKg(isoS,id,v)}
 function tapItem(isoS,i,j){const l=L(isoS);l.items[i]=l.items[i]||{};l.items[i][j]=!l.items[i][j];save();const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc)}
-function tapMeal(isoS,id){const m=S.meals[isoS]=S.meals[isoS]||{};m[id]=!m[id];const d=fromIso(isoS);if(mealCount(isoS)>=mealsFor(dayKey(d),gymDayFor(d)).length-1)(S.habits[isoS]=S.habits[isoS]||{}).diet=true;save();const sc=window.scrollY;renderDay(isoS,'meals');window.scrollTo(0,sc)}
+function tapMeal(isoS,id){const m=S.meals[isoS]=S.meals[isoS]||{};m[id]=!m[id];const d=fromIso(isoS);if(mealCount(isoS)>=mealsForDate(d).length-1)(S.habits[isoS]=S.habits[isoS]||{}).diet=true;save();const sc=window.scrollY;renderDay(isoS,'meals');window.scrollTo(0,sc)}
 function setWater(isoS,n){S.water[isoS]=n;if(n>=12)(S.habits[isoS]=S.habits[isoS]||{}).water=true;save();const sc=window.scrollY;renderDay(isoS,'meals');window.scrollTo(0,sc)}
 
 /* ================= TIMER ================= */
@@ -656,9 +797,9 @@ let mealDay=null, showAllW=false;
 function weekChange(){const t=iso(TODAY()), a=avg7(t), p=fromIso(t), b=avg7(iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()-7)));if(a===null||b===null)return '';const d=+(a-b).toFixed(1);return `<div class="banner ${d<=-0.5?'good':d<0?'info':'warn'}" style="margin-bottom:0">7-day average ${a} kg, ${d<0?'down '+(-d):d>0?'up '+d:'same as'} ${d===0?'':'kg '}vs last week${d<=-0.5?'. Good pace.':d<0?'. Moving the right way.':'. Check food, steps and sleep this week.'}</div>`}
 function renderGoal(tab){
   renderBar({title:'Overall goal',back:'#/'});
-  const tabs=[['goal','Goal'],['diet','Diet'],['progress','Progress'],['recovery','Recovery'],['tracker','Tracker']];
+  const tabs=[['goal','Goal'],['bowler','Bowler'],['diet','Diet'],['progress','Progress'],['recovery','Recovery'],['tracker','Tracker']];
   let h=`<div class="tabs"><div class="seg">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="go('#/goal/${k}')">${n}</button>`).join('')}</div></div><div class="fade">`;
-  h+=({goal:goalTab,diet:dietTab,progress:progTab,recovery:recTab,tracker:trackTab}[tab]||goalTab)();
+  h+=({goal:goalTab,bowler:bowlerTab,diet:dietTab,progress:progTab,recovery:recTab,tracker:trackTab}[tab]||goalTab)();
   $('#view').innerHTML=h+'</div>';
   if(tab==='tracker')drawChart();
 }
@@ -669,8 +810,8 @@ function goalTab(){
     <div class="banner warn"><b>Stop and get medical help</b> for chest pain or tightness, dizziness, fainting, or breathlessness far beyond the effort. Check with a doctor first if you have blood pressure, sugar, heart, knee or back problems.</div>
     <div class="sec-title">Six-month roadmap</div>`;
   MONTHS.forEach(x=>{h+=`<details class="month${x.m===m?' now':''}" ${x.m===m?'open':''}><summary><span class="mn">${x.m}</span><span class="grow" style="flex:1"><b>${x.phase}</b> · weeks ${x.w}<br><span class="muted small">Aim by month end: ${x.aim}</span></span>${x.m===m?'<span class="chip work">Now</span>':''}</summary>
-    <div class="body"><p>${esc(x.obj)}</p><dl class="kv"><dt>Strength</dt><dd>${esc(x.str)}</dd><dt>Cardio</dt><dd>${esc(x.car)}</dd><dt>Diet</dt><dd>${esc(x.diet)}</dd><dt>Expect</dt><dd>${esc(x.exp)}</dd></dl></div></details>`});
-  h+=`<div class="card small"><h3>The week</h3><p>Months 1–2: trainer Level 1. Mon and Thu upper body, Tue and Fri lower body, Wed cardio and abs, Sat active recovery, Sun complete rest.</p><p>Months 3–6: Mon Upper 1, Tue Lower 1, Wed active recovery, Thu Upper 2, Fri Lower 2, Sat cardio, Sun complete rest. Deload weeks 8, 16 and 24.</p>
+    <div class="body"><p>${esc(x.obj)}</p><dl class="kv"><dt>Strength</dt><dd>${esc(x.str)}</dd><dt>Cardio</dt><dd>${esc(x.car)}</dd><dt>Bowling</dt><dd>${esc(MONTHS_EXTRA[x.m-1].bowl)}</dd><dt>Running</dt><dd>${esc(MONTHS_EXTRA[x.m-1].run)}</dd><dt>Elbow</dt><dd>${esc(MONTHS_EXTRA[x.m-1].elbow)}</dd><dt>Diet</dt><dd>${esc(x.diet)}</dd><dt>Expect</dt><dd>${esc(x.exp)}</dd></dl></div></details>`});
+  h+=`<div class="card small"><h3>The week</h3><p>Months 1–2: trainer Level 1. Mon and Thu lower body, Tue and Fri upper body, Wed cardio and abs, Sat cricket (bowling + running), Sun complete rest. Lower-body days are kept away from Saturday so your legs are fresh to bowl.</p><p>Months 3–6: Mon Lower 1, Tue Upper 1, Wed bowling skills (easy), Thu Lower 2, Fri Upper 2, Sat cricket, Sun complete rest. Deload weeks 8, 16 and 24.</p><p>Every session also carries short fast-bowler blocks (core, rotation, hamstrings, groin, calves, shoulder) and your tennis elbow routine.</p>
     <p class="muted" style="margin:0">Effort: finish each set feeling you could do 2–3 more good reps. No training to failure in months 1–2.</p></div>`;
   return h;
 }
@@ -692,6 +833,35 @@ function dietTab(){
   <tr><td>Fast food</td><td>Grilled chicken burger or wrap, diet drink</td><td>Fries, fried chicken, shakes</td></tr>
   <tr><td>Office / travel</td><td>Boiled eggs, fruit, roasted chana, buttermilk</td><td>Biscuits, chips</td></tr></table></div>`;
   return h;
+}
+function bowlerTab(){
+  const w=weekOf(TODAY()), m=Math.min(monthOf(w),6), ep=elbowPhase(w);
+  const weeks=[];for(let k=Math.max(1,w-7);k<=w;k++)weeks.push({w:k,n:weekBalls(k)});
+  const mx=Math.max(60,...weeks.map(x=>x.n));
+  const css=getComputedStyle(document.documentElement), sub=css.getPropertyValue('--sub').trim(), acc=css.getPropertyValue('--cricket').trim(), warn=css.getPropertyValue('--warn').trim();
+  let bars=`<svg viewBox="0 0 340 130">`;weeks.forEach((x,i)=>{const bw=340/weeks.length, hgt=x.n/mx*90, prev=i?weeks[i-1].n:0, jump=prev&&x.n>prev*1.15;bars+=`<rect x="${i*bw+6}" y="${100-hgt}" width="${bw-12}" height="${Math.max(hgt,1)}" rx="5" fill="${jump?warn:acc}"/><text x="${i*bw+bw/2}" y="${96-hgt}" text-anchor="middle" font-size="10" fill="${sub}">${x.n||''}</text><text x="${i*bw+bw/2}" y="120" text-anchor="middle" font-size="10" fill="${sub}">w${x.w}</text>`});bars+='</svg>';
+  const pe=Object.keys(S.elbow).sort().slice(-28);
+  let pc='';if(pe.length){pc=`<svg viewBox="0 0 340 90">`;const bw=340/Math.max(pe.length,7);pe.forEach((d,i)=>{const v=+S.elbow[d],hh=v/10*60;const c=v<=3?css.getPropertyValue('--good').trim():v<=5?warn:css.getPropertyValue('--bad').trim();pc+=`<rect x="${i*bw+2}" y="${70-hh}" width="${bw-4}" height="${Math.max(hh,2)}" rx="3" fill="${c}"/>`});pc+=`<text x="0" y="86" font-size="10" fill="${sub}">${fmtDate(fromIso(pe[0]))}</text><text x="340" y="86" text-anchor="end" font-size="10" fill="${sub}">${fmtDate(fromIso(pe[pe.length-1]))}</text></svg>`}
+  const avgP=pe.length?(pe.slice(-7).reduce((s,d)=>s+ +S.elbow[d],0)/Math.min(7,pe.length)).toFixed(1):null;
+  return `<div class="card small"><h3>Built for a fast bowler</h3><table class="tbl">
+   <tr><th>What</th><th>Why</th><th>Where</th></tr>
+   <tr><td>Core: dead bug, Pallof, side plank, back extension</td><td>Stops the trunk twisting and arching, protects the lower back</td><td>Wed, Sat, lower days</td></tr>
+   <tr><td>Rotation: med-ball throws, woodchops, slams</td><td>Power from hips to ball</td><td>Wed, Sat</td></tr>
+   <tr><td>Hamstrings: slow leg curls, then Nordics</td><td>The best-proven protection against hamstring tears when sprinting</td><td>Lower days</td></tr>
+   <tr><td>Groin: Copenhagen plank</td><td>Takes the load of the delivery stride</td><td>Lower days</td></tr>
+   <tr><td>Calves and ankles: single-leg raises, jumps</td><td>Run-up and front-foot landing</td><td>Lower days</td></tr>
+   <tr><td>Shoulder: band rotations, Y-T-W, push-up plus</td><td>Keeps the bowling shoulder strong and stable</td><td>Upper days</td></tr>
+   <tr><td>Mobility: open-book, hip 90/90, hip flexors</td><td>Range to get side-on and follow through</td><td>Every warm-up</td></tr>
+   <tr><td>Running: walk → run-walk → strides → sprints → repeat-sprint "overs"</td><td>Pace off the run-up and lasting a spell</td><td>Sat (and Wed strides)</td></tr>
+   <tr><td>Bowling load: builds about 10–15% a week</td><td>Sudden jumps in balls bowled are the main cause of bowler back stress injuries</td><td>Sat (and Wed from month 3)</td></tr></table></div>
+  <div class="card bars"><h3>Balls bowled per week</h3>${bars}<p class="tiny muted" style="margin:6px 0 0">Orange bar = more than 15% up on the week before. This week: ${weekBalls(w)} balls; target today's plan in the Cricket day.</p></div>
+  <div class="card small"><h3>Running by month</h3><table class="tbl">${[1,2,3,4,5,6].map(k=>{const r=runPlan(k,false);return `<tr class="${k===m?'now':''}"><td>${k}</td><td><b>${r.n}</b> · ${r.mins}</td></tr>`}).join('')}</table><p class="muted" style="margin:8px 0 0">Jump training (pogo hops, box jumps, bounds) starts in month 3, and only when you are under about 96 kg with pain-free knees.</p></div>
+  <div class="card small"><h3>Tennis elbow plan</h3>
+   <p>${avgP!==null?`Last 7 checks average <b>${avgP}/10</b>. `:''}Check it at the start of every session (0–10).</p>${pc?`<div class="bars">${pc}</div>`:''}
+   <table class="tbl"><tr class="${ep===1?'now':''}"><td>Weeks 1–2</td><td>Still holds (isometric wrist extension) 5 × 30–45 s, every training day. Calms pain.</td></tr>
+   <tr class="${ep===2?'now':''}"><td>Weeks 3–8</td><td>Slow wrist lowering 3 × 15, forearm rotation, gentle grip: 3 times a week.</td></tr>
+   <tr class="${ep===3?'now':''}"><td>Week 9+</td><td>Heavy slow wrist extension 3 × 8–12, rotation, farmer carries: 3 times a week. Keep it going all season.</td></tr></table>
+   <ul class="clean" style="margin-top:10px"><li>Pain up to 3/10 during exercise is fine, as long as it is no worse the next morning.</li><li>Use lifting straps or a neutral grip on pulling and deadlifts; the app shows a tip on every gripping exercise.</li><li>Bowling grip is light and usually fine; on a 6+/10 day bowl shadow only.</li><li>See a physiotherapist if it is no better after 6–8 weeks, wakes you at night, or you get numbness or tingling.</li></ul></div>`;
 }
 function progTab(){
   const m=Math.min(monthOf(weekOf(TODAY())),6);
@@ -762,7 +932,7 @@ function openInfo(){
    <li>On an exercise, tap each set circle when you finish it. The rest timer starts by itself and beeps when time is up.</li>
    <li>Write the weight you used. Next time it shows what you lifted, so you know when to add weight.</li>
    <li><b>Meals</b> (on each day) is your trainer's timetable. Tick meals and water glasses as you go.</li>
-   <li>Update your weight on Home whenever you weigh. Every value is kept, and the app tells you if you are on track, ahead or behind the path to 79 kg.</li><li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker with your full weight history and chart.</li>
+   <li>Every session starts with a quick <b>elbow check</b> (0–10). On sore days the app tells you what to swap.</li><li><b>Saturday is cricket day</b>: bowling with a ball counter and running that builds month by month. If you only have the gym, use the shadow-bowling option.</li><li>Update your weight on Home whenever you weigh. Every value is kept, and the app tells you if you are on track, ahead or behind the path to 79 kg.</li><li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker with your full weight history and chart.</li>
    <li>On your phone, use “Add to Home Screen” to open it like an app. It works offline in the gym.</li></ol></div>
   <div class="card small"><h3>Which plan</h3><p class="muted">Auto uses the trainer's Level 1 for weeks 1–8, then the months 3–6 plan. Switch early if your trainer moves you up.</p>
    <div class="seg">${[['auto','Auto'],['L1','Level 1'],['P2','Months 3–6']].map(([k,n])=>`<button class="${S.planMode===k?'on':''}" onclick="setPlan('${k}')">${n}</button>`).join('')}</div></div>
@@ -790,8 +960,8 @@ function syncLine(){const sy=S.sync;if(!sy.token)return `<p class="tiny muted" s
 let dirty=false;
 function queueSync(){if(!S.sync.token)return;dirty=true;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),12000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty){clearTimeout(syncT);syncNow(false)}});
-const DATA_KEYS=['weights','log','lastKg','habits','meals','water','planMode'];
-const MAP_KEYS=['log','lastKg','habits','meals','water'];
+const DATA_KEYS=['weights','log','lastKg','habits','meals','water','elbow','balls','planMode'];
+const MAP_KEYS=['log','lastKg','habits','meals','water','elbow','balls'];
 function stable(o){if(Array.isArray(o))return '['+o.map(stable).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}';return JSON.stringify(o)}
 function pick(o){const r={};DATA_KEYS.forEach(k=>r[k]=o[k]===undefined?BLANK[k]:o[k]);return r}
 function mergeState(a,b){const nw=(a.updated||0)>=(b.updated||0)?a:b, ol=nw===a?b:a, out=Object.assign({},ol,nw);
@@ -829,6 +999,18 @@ async function syncInner(manual){ if(!navigator.onLine){syncState='offline, will
     dirty=false;syncState='saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});if(manual)toast('Saved to GitHub');if(location.hash===''||location.hash==='#/')renderHome();
   }catch(e){syncState='not synced';if(manual)toast(e.message||'Sync failed')}
 }
+async function pullPublic(){
+  try{
+    let txt=null;
+    const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(S.sync.owner)}/${encodeURIComponent(S.sync.repo)}/contents/${S.sync.path}?t=${Date.now()}`,{headers:{'Accept':'application/vnd.github+json'},cache:'no-store'});
+    if(r.ok){const j=await r.json();txt=b64d(j.content)}
+    else{const r2=await fetch('progress.json?t='+Date.now(),{cache:'no-store'});if(r2.ok)txt=await r2.text()}
+    if(!txt)return;const remote=JSON.parse(txt);
+    const merged=mergeState(S,remote), keep={sync:S.sync,theme:S.theme};
+    if(stable(pick(merged))!==stable(pick(S))){S=Object.assign({},BLANK,merged,keep);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route()}
+    syncState='loaded from repo';
+  }catch(e){}
+}
 function saveSync(){S.sync.owner=$('#syO').value.trim();S.sync.repo=$('#syR').value.trim();S.sync.token=$('#syT').value.trim();
   if(!S.sync.owner||!S.sync.repo||!S.sync.token){toast('Fill in user, repo and token');return}
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} syncNow(true).then(()=>openInfo())}
@@ -839,7 +1021,7 @@ window.addEventListener('online',()=>queueSync());
 applyTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(!S.theme){applyTheme();renderBar(curBar)}});
 route();
-if(S.sync.token) syncNow(false).then(()=>{if(!location.hash||location.hash==='#/')renderHome()});
+if(S.sync.token) syncNow(false).then(()=>{if(!location.hash||location.hash==='#/')renderHome()}); else pullPublic();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

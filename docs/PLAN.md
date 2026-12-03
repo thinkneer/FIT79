@@ -23,15 +23,17 @@ The app (`index.html`) is the working version of this plan. This page is the sam
 
 | Day | Months 1–2 (trainer Level 1) | Months 3–6 |
 | --- | --- | --- |
-| Monday | Upper Body (Day 1) | Upper 1 |
-| Tuesday | Lower Body (Day 2) | Lower 1 |
-| Wednesday | Cardio and Abs (Day 3) | Active recovery |
-| Thursday | Upper Body (Day 1) | Upper 2 |
-| Friday | Lower Body (Day 2) | Lower 2 |
-| Saturday | Active recovery: 45–60 min walk + stretching | Cardio: steady walk (month 3), intervals (months 4–6) |
+| Monday | Lower Body (trainer Day 2) | Lower 1 |
+| Tuesday | Upper Body (trainer Day 1) | Upper 1 |
+| Wednesday | Cardio and Abs (trainer Day 3) + bowler core | Bowling skills (easy): technique, strides, mobility |
+| Thursday | Lower Body (trainer Day 2) | Lower 2 |
+| Friday | Upper Body (trainer Day 1) | Upper 2 |
+| Saturday | Cricket day: bowling + running | Cricket day: bowling + running |
 | Sunday | Complete rest | Complete rest |
 
-Every gym day: 10 min cardio → mobility round → 2 light warm-up sets → exercises → 3–5 min slow walk → full-body stretch.
+Lower-body days are kept away from Saturday so the legs are fresh to bowl.
+
+Every session: elbow check (0–10) → warm-up (10 min cardio, mobility, bowler mobility) → exercises → fast-bowler block → elbow routine → cool-down with forearm stretch.
 
 ### Trainer Level 1 (months 1–2)
 
@@ -63,6 +65,53 @@ Rest 60–90 s between sets. Start at 15 reps; when all 3 sets reach the top num
 | 4 | 5.5–5.8 km/h | 6–8% | 10,000 |
 | 5 | 5.8–6.0 km/h | 8–10% | 10,500 |
 | 6 | 6.0 km/h | 10–12% | 11,500 |
+
+
+## Fast-bowler blocks (added to every session)
+
+| Block | Exercises | Days |
+| --- | --- | --- |
+| Shoulder care | Band external rotation, Y-T-W raises, push-up plus | Upper days |
+| Hamstrings, groin, calves | Slow-lowering leg curl (month 1) → Nordic hamstring lowers; Copenhagen plank; single-leg calf raise; band walks | Lower days |
+| Jumps (month 3+, only under ~96 kg, pain-free knees) | Pogo hops → low box jumps → lateral bound and stick | Lower days, first after warm-up |
+| Core and rotation | Pallof press, dead bug, cable woodchop → med-ball rotational throws and slams | Wednesday, Saturday |
+
+## Cricket day (Saturday)
+
+Bowling builds about 10–15% a week; never bowl 3 days in a row; stop if the lower back hurts on one side.
+
+| Weeks | Bowling |
+| --- | --- |
+| 1–2 | Shadow bowling only, 3 × 6 at 50–60% |
+| 3–4 | 2 overs at 60–70% |
+| 5–8 | 3–5 overs at 70–80% (week 8: 2 easy overs) |
+| 9–12 | 5–6 overs at 80% + Wednesday technique session |
+| 13–16 | 6–7 overs at 80–90% (week 16: 3 easy overs) |
+| 17–20 | Two spells of 4 overs |
+| 21–26 | Two spells of 5 overs at match pace (week 24: 4 easy overs) |
+
+Only the gym? Shadow-bowling run-ups (3 × 6) and med-ball bowling-action throws into a wall (2–3 kg, 3 × 6).
+
+| Month | Running |
+| --- | --- |
+| 1 | No running: brisk incline walk 20 min |
+| 2 | Run-walk: 8 × (1 min jog / 2 min walk) |
+| 3 | 10 × (1 min run / 1 min walk) + 4 × 20 m strides |
+| 4 | 2 × 8 min easy run + 6 × 30 m strides |
+| 5 | Sprint repeats 6 × 30 m at 90% |
+| 6 | Bowler repeat sprints: 3 sets of 6 × 20 m |
+
+## Tennis elbow
+
+Elbow check (0–10) at the start of every session. 0–3: normal. 4–5: straps or neutral grip, lighter gripping work. 6+: flare day, skip heavy gripping, shadow bowling only, still holds only.
+
+| Weeks | Routine |
+| --- | --- |
+| 1–2 | Still holds (isometric wrist extension) 5 × 30–45 s, every training day |
+| 3–8 | Slow wrist lowering 3 × 15, forearm rotation 3 × 15, gentle grip 2 × 20: Tue, Fri, Sat |
+| 9+ | Heavy slow wrist extension 3 × 8–12, forearm rotation, farmer carries: Tue, Fri, Sat |
+
+Pain up to 3/10 during exercise is fine if it is no worse the next morning. Use lifting straps or a neutral grip on pulldowns, rows and deadlifts. See a physiotherapist if no better after 6–8 weeks, if it wakes you at night, or with numbness or tingling.
 
 ## Diet: the trainer's timetable, with protein added
 
