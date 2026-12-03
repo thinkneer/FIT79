@@ -1,0 +1,46 @@
+# FIT79 · Road to 79 kg
+
+A simple phone app for my gym and diet plan: **103 kg → 79 kg**, starting 3 December 2026 at Infinity Avenger Fitness Gym.
+
+Open the app: **https://thinkneer.github.io/FIT79/** (once GitHub Pages is switched on, see below).
+
+## What it does
+
+- **Home** shows this week, Monday to Sunday. Today has a blue border. Tap a day to open it.
+- **A day** walks you through one step at a time: warm-up → exercise 1 → **Done — next** → exercise 2 → … → cool-down. It remembers where you stopped.
+- **Each exercise** shows sets, reps, rest time, a start/finish drawing, how to do it, and a safer swap if it hurts. Tap a set circle when you finish it and the rest timer starts on its own. Write down the weight you used; next time it shows what you lifted.
+- **Meals** (inside each day) follows the trainer's diet timetable. Lines in blue are protein I added to protect muscle. Tick meals and water glasses as you go.
+- **Overall goal** holds everything else: the 6-month roadmap, diet rules, progression rules, recovery, and the tracker (weekly weigh-in, chart, daily habits).
+- Works offline in the gym. On the phone, use **Add to Home Screen** to open it like an app.
+- Day and night mode, and a help page behind the **(i)** button.
+
+## Switch on GitHub Pages (one time)
+
+1. Repo **Settings → Pages**.
+2. Source: **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
+3. After a minute the app is live at https://thinkneer.github.io/FIT79/
+
+## Save progress into this repo (one time, on the phone)
+
+Progress is always saved on the phone. To also save it as `progress.json` in this repo (so it syncs between devices and can be reviewed later):
+
+1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Repository access: **Only select repositories → FIT79**.
+3. Permissions: **Contents → Read and write**. Generate and copy the token.
+4. In the app: **(i) → Save progress to GitHub**. User and repo are already filled in (`thinkneer` / `FIT79`). Paste the token, tap **Connect and sync**.
+
+After that the app commits `progress.json` a few seconds after every workout, meal tick, habit or weigh-in. The token stays on the phone only and is never written to the repo.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app (one file, no database, no outside libraries) |
+| `progress.json` | My progress: weigh-ins, finished sessions, weights lifted, meals, water, habits. Written by the app |
+| `docs/PLAN.md` | The plan in plain text: goal, weekly timetable, diet, rules |
+| `trainer/` | The trainer's original Level 1 workout and diet sheets |
+| `sw.js`, `manifest.webmanifest`, `icon.svg` | Offline support and the home-screen icon |
+
+## Safety
+
+Stop and get medical help for chest pain or tightness, dizziness, fainting, or breathlessness far beyond the effort. Check with a doctor first if you have blood pressure, sugar, heart, knee or back problems.
