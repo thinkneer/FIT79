@@ -88,6 +88,6 @@ The exact meal for each day of the week is in the app (each day → **Meals**, o
 
 - Finish each set feeling you could do 2–3 more good reps. No training to failure in months 1–2.
 - Burn and next-day soreness are normal. Sharp or joint pain is not: stop and use the swap shown in the app.
-- Weigh every Monday morning, after the toilet, before food. Judge the monthly trend, not one day.
+- Update your weight whenever you weigh (morning, after the toilet, before food is most reliable). The app compares it with the path to 79 kg and says on track, ahead or behind. Judge the trend, not one day.
 - Ease off if 2 or more of these last over 3 days: morning heart rate 5+ beats higher, poor sleep, strength dropping, soreness over 72 hours, joint pain getting worse.
 - Stop and get medical help for chest pain, dizziness, fainting, or breathlessness far beyond the effort.

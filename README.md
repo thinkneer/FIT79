@@ -10,7 +10,8 @@ Open the app: **https://thinkneer.github.io/FIT79/** (once GitHub Pages is switc
 - **A day** walks you through one step at a time: warm-up → exercise 1 → **Done — next** → exercise 2 → … → cool-down. It remembers where you stopped.
 - **Each exercise** shows sets, reps, rest time, a start/finish drawing, how to do it, and a safer swap if it hurts. Tap a set circle when you finish it and the rest timer starts on its own. Write down the weight you used; next time it shows what you lifted.
 - **Meals** (inside each day) follows the trainer's diet timetable. Lines in blue are protein I added to protect muscle. Tick meals and water glasses as you go.
-- **Overall goal** holds everything else: the 6-month roadmap, diet rules, progression rules, recovery, and the tracker (weekly weigh-in, chart, daily habits).
+- **Weight**: update it on Home whenever you weigh. Every value is kept, and the app always tells you if you are **on track, ahead or behind** the path to 79 kg (using your 7-day average once you have 3 weigh-ins in a week).
+- **Overall goal** holds everything else: the 6-month roadmap, diet rules, progression rules, recovery, and the tracker (full weight history with status per entry, chart, daily habits).
 - Works offline in the gym. On the phone, use **Add to Home Screen** to open it like an app.
 - Day and night mode, and a help page behind the **(i)** button.
 
@@ -29,7 +30,7 @@ Progress is always saved on the phone. To also save it as `progress.json` in thi
 3. Permissions: **Contents → Read and write**. Generate and copy the token.
 4. In the app: **(i) → Save progress to GitHub**. User and repo are already filled in (`thinkneer` / `FIT79`). Paste the token, tap **Connect and sync**.
 
-After that the app commits `progress.json` a few seconds after every workout, meal tick, habit or weigh-in. The token stays on the phone only and is never written to the repo.
+After that the app saves `progress.json` to the repo in batches while you use it, and straight away when you close or switch away from the app. Changes made on two devices are merged, not overwritten. The token stays on the phone only and is never written to the repo.
 
 ## Files
 

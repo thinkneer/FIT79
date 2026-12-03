@@ -31,11 +31,11 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 /* top bar */
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.bar .wrap{display:flex;align-items:center;gap:8px;height:56px}
+.bar .wrap{display:flex;align-items:center;gap:8px;height:60px}
 .bar h1{flex:1;margin:0;font-size:17px;font-weight:650;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
 .ibtn svg{width:20px;height:20px}
-.backbtn{display:flex;align-items:center;gap:2px;height:40px;padding:0 12px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--acc);flex:none}
+.backbtn{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--acc);flex:none}
 .backbtn svg{width:18px;height:18px}
 .spacer{width:88px;flex:none}
 /* cards */
@@ -52,7 +52,7 @@ p{margin:0 0 10px}
 .btn.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
 .btn.good{background:var(--good)}
 .btn.full{width:100%}
-.btn.sm{min-height:40px;font-size:15px;padding:0 14px;border-radius:11px}
+.btn.sm{min-height:44px;font-size:15px;padding:0 14px;border-radius:11px}
 .btn svg{width:20px;height:20px}
 .row{display:flex;gap:10px;align-items:center}
 .row>.grow{flex:1}
@@ -64,6 +64,7 @@ p{margin:0 0 10px}
 .chip.rest{color:var(--rest);background:color-mix(in srgb,var(--rest) 14%,transparent);border-color:transparent}
 .chip.done{color:var(--good);background:var(--goodsoft);border-color:transparent}
 .chip.warn{color:var(--warn);background:var(--warnsoft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--badsoft);border-color:transparent}
 /* home */
 .hero{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0}
 .hero .muted{color:rgba(255,255,255,.82)}
@@ -100,10 +101,11 @@ p{margin:0 0 10px}
 .seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:14.5px;color:var(--sub);cursor:pointer;white-space:nowrap;padding:0 10px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 /* day page */
-.dots{display:flex;gap:5px;margin:12px 0 2px;flex-wrap:wrap}
-.dot{flex:1;min-width:14px;height:8px;border-radius:99px;background:var(--line);border:0;cursor:pointer;padding:0}
-.dot.done{background:var(--good)}
-.dot.cur{background:var(--acc)}
+.dots{display:flex;gap:5px;margin:6px 0 0;flex-wrap:wrap}
+.dot{flex:1;min-width:14px;height:28px;background:transparent;border:0;cursor:pointer;padding:0;position:relative}
+.dot::before{content:'';position:absolute;left:0;right:0;top:10px;height:8px;border-radius:99px;background:var(--line)}
+.dot.done::before{background:var(--good)}
+.dot.cur::before{background:var(--acc)}
 .kicker{font-size:13px;font-weight:650;color:var(--acc);text-transform:uppercase;letter-spacing:.5px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 .pill{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;min-width:76px}
@@ -111,6 +113,7 @@ p{margin:0 0 10px}
 .pill span{font-size:12px;color:var(--sub)}
 .fig{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 6px 4px;margin:4px 0 12px}
 .fig svg{width:100%;height:auto;display:block}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#0b5c9e,#073a63)}
 [data-theme="dark"] .fig [stroke="#111111"]{stroke:#f2f2f7}
 [data-theme="dark"] .fig [fill="#111111"]{fill:#f2f2f7}
 [data-theme="dark"] .fig [fill="#555555"]{fill:#a1a1a8}
@@ -126,8 +129,8 @@ details.hurt p{margin:6px 0 0}
 .set.on{background:var(--good);border-color:var(--good);color:#fff}
 .set.on small{color:rgba(255,255,255,.85)}
 .kg{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
-.kg input{width:84px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-align:center;font-size:18px;font-weight:650}
-.kg .step{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer}
+.kg input{width:84px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-align:center;font-size:18px;font-weight:650}
+.kg .step{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer}
 .checks{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .check{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
 .check .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;background:var(--card)}
@@ -146,6 +149,7 @@ details.hurt p{margin:6px 0 0}
 .banner.warn{background:var(--warnsoft);color:var(--warn)}
 .banner.info{background:var(--accsoft);color:var(--acc)}
 .banner.good{background:var(--goodsoft);color:var(--good)}
+.banner.bad{background:var(--badsoft);color:var(--bad)}
 .steplist{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .steplist button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .steplist .n{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
@@ -158,7 +162,7 @@ details.hurt p{margin:6px 0 0}
 .glass{width:40px;height:48px;border-radius:6px 6px 12px 12px;border:2px solid var(--acc);background:transparent;cursor:pointer;position:relative;overflow:hidden;padding:0}
 .glass.on{background:linear-gradient(to top,var(--acc) 78%,transparent 78%)}
 /* goal page */
-.tabs{position:sticky;top:calc(57px + env(safe-area-inset-top));z-index:10;background:var(--bg);padding:10px 0 6px}
+.tabs{position:sticky;top:calc(61px + env(safe-area-inset-top));z-index:10;background:var(--bg);padding:10px 0 6px}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stat3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
 .stat3 b{display:block;font-size:20px}
@@ -177,7 +181,7 @@ ul.clean{margin:4px 0 10px;padding-left:20px}
 ul.clean li{margin-bottom:5px}
 .daychips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .daychips::-webkit-scrollbar{display:none}
-.daychips button{min-width:52px;min-height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:650;cursor:pointer}
+.daychips button{min-width:52px;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:650;cursor:pointer}
 .daychips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -191,7 +195,7 @@ ul.clean li{margin-bottom:5px}
 .entry{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .entry b{font-size:17px}
 .entry .grow{flex:1}
-.x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--bad);font-weight:700}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--bad);font-weight:700}
 .chart svg{width:100%;height:auto;display:block}
 .hgrid{display:grid;grid-template-columns:96px repeat(7,1fr);gap:4px;font-size:12px;align-items:center;text-align:center}
 .hgrid .h{color:var(--sub);font-weight:650}
@@ -199,8 +203,8 @@ ul.clean li{margin-bottom:5px}
 .hgrid i{display:block;width:18px;height:18px;border-radius:5px;margin:0 auto;background:var(--line)}
 .hgrid i.on{background:var(--good)}
 /* timer */
-.timer{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .25s ease;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
-.timer.show{transform:none}
+.timer{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);visibility:hidden;transition:transform .25s ease,visibility .25s;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.timer.show{transform:none;visibility:visible}
 .timer .in{max-width:616px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 .timer .tt{flex:1}
 .timer b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
@@ -217,6 +221,8 @@ ul.clean li{margin-bottom:5px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:700px){body{font-size:16.5px}.quick{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -413,7 +419,25 @@ const IC = {
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
 function applyTheme(){const dark = S.theme? S.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name=theme-color]').content=dark?'#000000':'#0a7ad1'}
 function toggleTheme(){const dark=document.documentElement.dataset.theme==='dark';S.theme=dark?'light':'dark';save(false);applyTheme();renderBar(curBar)}
-function latestKg(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);return w.length?w[w.length-1].kg:START_KG}
+function sortedW(){return [...S.weights].sort((a,b)=>a.d<b.d?-1:1)}
+function latestKg(){const w=sortedW();return w.length?w[w.length-1].kg:START_KG}
+function avg7(endIso){const end=endIso||iso(TODAY());const e=fromIso(end);const st=iso(new Date(e.getFullYear(),e.getMonth(),e.getDate()-6));const w=S.weights.filter(x=>x.d>=st&&x.d<=end);if(!w.length)return null;return +(w.reduce((s,x)=>s+x.kg,0)/w.length).toFixed(1)}
+function planWk(isoD){return Math.max(1,(utc(fromIso(isoD))-utc(fromIso(START_ISO)))/864e5/7+1)}
+function aimOn(isoD){return aimFor(planWk(isoD))}
+function pathStatus(){ // compares your current weight with where the plan says you should be today
+  const w=sortedW(); if(!w.length) return null;
+  const t=iso(TODAY()), last=w[w.length-1], a=avg7(last.d), n7=S.weights.filter(x=>x.d>=iso(new Date(fromIso(last.d).getTime()-6*864e5))&&x.d<=last.d).length;
+  const val = n7>=3 && a!==null ? a : last.kg, basis = n7>=3 ? '7-day average' : 'latest weight';
+  const aim=aimOn(last.d), diff=+(val-aim).toFixed(1);
+  let k,label,tip;
+  if(diff<=-0.5){k='good';label='Ahead of plan';tip=`${(-diff).toFixed(1)} kg ahead of the plan. Keep it steady; don't cut food further.`}
+  else if(diff<=0.5){k='good';label='On track';tip=`Right on the path to 79 kg. Keep doing exactly this.`}
+  else if(diff<=1.5){k='warn';label='Slightly behind';tip=`${diff} kg above the plan. Tighten portions, hit your steps and protein this week.`}
+  else {k='bad';label='Behind plan';tip=`${diff} kg above the plan. Check the Monthly check in Tracker: add 2,000 steps a day first, then cut half a chapati a day.`}
+  return {k,label,tip,val,basis,aim,diff,days:Math.round((utc(TODAY())-utc(fromIso(last.d)))/864e5)};
+}
+function statusFor(isoD,kg){const d=+(kg-aimOn(isoD)).toFixed(1);return d<=-0.5?{k:'good',t:(-d).toFixed(1)+' kg ahead'}:d<=0.5?{k:'good',t:'on track'}:d<=1.5?{k:'warn',t:d+' kg behind'}:{k:'bad',t:d+' kg behind'}}
+function todayW(){const t=iso(TODAY());return S.weights.find(x=>x.d===t)}
 function aimFor(w){for(let i=1;i<AIMS.length;i++){const [w1,k1]=AIMS[i-1],[w2,k2]=AIMS[i];if(w<=w2)return +(k1+(k2-k1)*(w-w1)/(w2-w1)).toFixed(1)}return GOAL_KG}
 function parseSets(s){const m=/^(\d+)\s*×\s*(.+)$/.exec(s);return m?{n:+m[1],reps:m[2]}:{n:parseInt(s)||2,reps:s}}
 function exSets(e,w){const s=Array.isArray(e.s)?e.s[monthOf(w)<=4?0:1]:e.s;const p=parseSets(s);if(isDeload(w))p.n=Math.max(1,Math.ceil(p.n/2));return p}
@@ -489,16 +513,18 @@ function renderHome(){
   const t=TODAY(), w=weekOf(t), m=monthOf(w), ph=phaseOf(w), kg=latestKg(), lost=+(START_KG-kg).toFixed(1), pct=Math.max(0,Math.min(100,lost/(START_KG-GOAL_KG)*100));
   const aim=aimFor(w), tIso=iso(t), tk=dayKey(t), sid=WEEKPLAN[ph][tk], ses=SESS[sid], st=dayStatus(tIso), steps=buildSteps(t);
   const cur=(S.log[tIso]||{}).cur||0;
-  const reached = kg<=GOAL_KG;
+  const reached = kg<=GOAL_KG; const a7=avg7();
   let h=`<div class="fade">`;
   h+=`<div class="card hero">
     <div class="row"><div class="grow"><b>${w<=PLAN_WEEKS?`Week ${w} of ${PLAN_WEEKS}`:`Week ${w} · past the plan`}</b><div class="muted small">Month ${Math.min(m,6)} · ${MONTHS[Math.min(m,6)-1].phase}${isDeload(w)?' · Deload week':''}</div></div>
     <span class="chip" style="background:rgba(255,255,255,.2);color:#fff;border:0">${ph==='L1'?'Trainer Level 1':'Months 3–6 plan'}</span></div>
     <div class="kg-row"><div><div class="muted tiny">NOW</div><b>${kg.toFixed(1)}</b> kg</div><div style="text-align:center"><div class="muted tiny">LOST</div><b>${lost>0?lost:0}</b> kg</div><div style="text-align:right"><div class="muted tiny">GOAL</div><b>${GOAL_KG}</b> kg</div></div>
     <div class="track"><i style="width:${pct}%"></i></div>
-    <div class="muted tiny" style="margin-top:6px">${reached?'Goal reached. Hold it: keep training 3–4 days a week and eat the same way.':`Aim for this week: ${aim} kg · ${(kg-GOAL_KG).toFixed(1)} kg to go`}</div>
+    <div class="muted tiny" style="margin-top:6px">${reached?'Goal reached. Hold it: keep training 3–4 days a week and eat the same way.':`Plan says ${aimOn(tIso)} kg today · ${(kg-GOAL_KG).toFixed(1)} kg to go`}</div>
   </div>`;
-  if(dayKey(t)==='mon' && !S.weights.some(x=>x.d===tIso)) h+=`<div class="banner info">Monday weigh-in: weigh before breakfast, then log it. <button class="btn sm" style="margin-left:6px" onclick="go('#/goal/tracker')">Log weight</button></div>`;
+  const ps=pathStatus();
+  h+= ps ? `<div class="banner ${ps.k}"><b>${ps.label}.</b> ${ps.tip}<div class="tiny" style="opacity:.8;margin-top:3px">Based on your ${ps.basis}: ${ps.val} kg${ps.days>6?` · last update ${ps.days} days ago`:''}</div></div>`
+          : `<div class="banner info small">Update your weight any time and the app will tell you if you are on the path to 79 kg.</div>`;
   h+=`<div class="sec-title">Today · ${DAY_NAMES[tk]} ${fmtDate(t)}</div>
   <div class="card today" onclick="go('#/day/${tIso}')">
     <div class="row"><div class="day-ic ic" style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--${ses.type}) 14%,transparent);color:var(--${ses.type})">${IC[ses.type]}</div>
@@ -507,6 +533,9 @@ function renderHome(){
       <button class="btn grow" onclick="event.stopPropagation();go('#/day/${tIso}')">${st==='done'?'View — done '+IC.check:st==='part'?'Continue at step '+(cur+1):'Start'}</button>
       <button class="btn sec" onclick="event.stopPropagation();go('#/day/${tIso}/meals')">${IC.food} ${mealCount(tIso)}/${mealsFor(tk,gymDayFor(t)).length}</button>
     </div></div>`;
+  const lw=sortedW().slice(-1)[0];
+  h+=`<div class="card" id="wcard"><div class="row"><div class="grow"><h3 style="margin:0">Update weight</h3><div class="muted small">${lw?`Last: ${lw.kg.toFixed(1)} kg on ${fmtDate(fromIso(lw.d))}`:'Whenever you weigh. Best in the morning, before food.'}</div></div><button class="btn sec sm" onclick="go('#/goal/tracker')">History</button></div>
+     <div class="row" style="margin-top:10px"><div class="kg grow" style="margin:0;min-width:0;padding:6px"><button class="step" aria-label="Minus 0.1" onclick="nudgeW(-0.1)">−</button><input id="homeKg" inputmode="decimal" placeholder="${kg.toFixed(1)}" aria-label="Weight in kg" style="flex:1;width:auto;min-width:0"><button class="step" aria-label="Plus 0.1" onclick="nudgeW(0.1)">+</button></div><button class="btn" onclick="saveHomeWeight()">Save</button></div></div>`;
   h+=`<div class="sec-title">This week</div><div class="daylist">`;
   DAY_KEYS.forEach(k=>{const d=dateFor(k,w), di=iso(d), sd=SESS[WEEKPLAN[ph][k]], s=dayStatus(di), isT=di===tIso;
     h+=`<button class="day${isT?' is-today':''}" style="${di<START_ISO?'opacity:.5':''}" onclick="go('#/day/${di}')">
@@ -520,7 +549,7 @@ function renderHome(){
   <button class="card bigtile" onclick="go('#/goal/goal')"><div class="ic">${IC.goal}</div><div class="grow"><h3 style="margin:0">Overall goal</h3><div class="muted small">Roadmap · diet rules · progress · recovery · tracker</div></div>${IC.chev}</button>
   <div class="quick">
     <button class="qbtn" onclick="go('#/goal/tracker')"><span>Log weight</span><b>${kg.toFixed(1)} kg</b></button>
-    <button class="qbtn" onclick="go('#/goal/tracker')"><span>Habits today</span><b>${hc}/6</b></button>
+    <button class="qbtn" onclick="go('#/goal/tracker')"><span>Habits today</span><b>${hc}/${HABITS.length}</b></button>
   </div>`;
   h+=syncLine()+`</div>`;
   $('#view').innerHTML=h;
@@ -541,7 +570,7 @@ function renderDay(isoS, tab){
   if (l.fin && !l.review){ h+=finishView(isoS,steps,d); $('#view').innerHTML=h+'</div>'; return; }
   const i=l.cur, s=steps[i];
   h+=`<div class="dots">${steps.map((x,j)=>`<button class="dot${l.done[j]?' done':''}${j===i?' cur':''}" aria-label="Step ${j+1}: ${esc(stepName(x))}" onclick="jump('${isoS}',${j})"></button>`).join('')}</div>
-      <div class="row tiny muted" style="justify-content:space-between;margin:4px 2px 0"><span>Step ${i+1} of ${steps.length}</span><button class="btn sec sm" style="min-height:32px" onclick="toggleList()">All steps</button></div>
+      <div class="row tiny muted" style="justify-content:space-between;margin:4px 2px 0"><span>Step ${i+1} of ${steps.length}</span><button class="btn sec sm" onclick="toggleList()">All steps</button></div>
       <ol class="steplist" id="steplist" style="display:none">${steps.map((x,j)=>`<li><button class="${l.done[j]?'done':''}${j===i?' cur':''}" onclick="jump('${isoS}',${j})"><span class="n">${l.done[j]?'✓':j+1}</span>${esc(stepName(x))}</button></li>`).join('')}</ol>`;
   h+=`<div class="card fade" id="stepcard">${stepView(isoS,s,i,steps,w)}</div>`;
   const last=i===steps.length-1;
@@ -562,7 +591,7 @@ function stepView(isoS,s,i,steps,w){
     for(let k=0;k<p.n;k++) h+=`<button class="set${sets[k]?' on':''}" onclick="tapSet('${isoS}','${s.id}',${k},${p.n},${e.r})">${sets[k]?IC.check.replace('<svg','<svg style="width:24px;height:24px"'):`<span>${k+1}<small>set</small></span>`}</button>`;
     h+=`</div>`;
     if(!e.bw) h+=`<div class="kg"><span class="small" style="flex:1"><b>Weight used</b><br><span class="muted tiny">${last?'Last time: '+esc(last)+' kg':'Write it down to track progress'}</span></span>
-      <button class="step" onclick="bumpKg('${isoS}','${s.id}',-2.5)">−</button><input inputmode="decimal" id="kgIn" value="${esc(l.kg[s.id]??(last||''))}" placeholder="kg" onchange="setKg('${isoS}','${s.id}',this.value)"><button class="step" onclick="bumpKg('${isoS}','${s.id}',2.5)">+</button></div>`;
+      <button class="step" onclick="bumpKg('${isoS}','${s.id}',-2.5)">−</button><input inputmode="decimal" id="kgIn" value="${esc(l.kg[s.id]??(last||''))}" placeholder="kg" oninput="setKg('${isoS}','${s.id}',this.value)"><button class="step" onclick="bumpKg('${isoS}','${s.id}',2.5)">+</button></div>`;
     return h;
   }
   if (s.k==='cardio'){
@@ -598,15 +627,15 @@ function mealsView(isoS,dk,gym){
 function jump(isoS,j){const l=L(isoS);l.cur=j;save(false);renderDay(isoS,'workout');window.scrollTo({top:0,behavior:'smooth'})}
 function toggleList(){const e=$('#steplist');e.style.display=e.style.display==='none'?'flex':'none'}
 function doneStep(isoS,i,n){const l=L(isoS);if(!l.t0)l.t0=Date.now();l.done[i]=true;
-  if(i<n-1){l.cur=i+1;save(false);stopTimer(true);renderDay(isoS,'workout');window.scrollTo({top:0,behavior:'smooth'});}
+  if(i<n-1){l.cur=i+1;save();stopTimer(true);renderDay(isoS,'workout');window.scrollTo({top:0,behavior:'smooth'});}
   else{l.fin=true;l.review=false;l.t1=Date.now();(S.habits[isoS]=S.habits[isoS]||{}).gym=true;save();stopTimer(true);renderDay(isoS,'workout');toast('Saved. Well done.')}}
 function reviewDay(isoS){const l=L(isoS);l.review=true;l.cur=0;save(false);renderDay(isoS,'workout')}
-function tapSet(isoS,id,k,n,rest){const l=L(isoS);if(!l.t0)l.t0=Date.now();const a=l.sets[id]=l.sets[id]||[];a[k]=!a[k];save(false);
+function tapSet(isoS,id,k,n,rest){const l=L(isoS);if(!l.t0)l.t0=Date.now();const a=l.sets[id]=l.sets[id]||[];a[k]=!a[k];save();buzz();
   const p=$('#stepcard');const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc);
   if(a[k]){const doneN=a.filter(Boolean).length; if(doneN<n) startTimer(rest,'Rest before set '+(doneN+1)); else {stopTimer(true);toast('All sets done. Tap “Done — next”.')}}}
-function setKg(isoS,id,v){v=String(v).replace(',','.').trim();const l=L(isoS);l.kg[id]=v;if(v)S.lastKg[id]=v;save(false)}
+function setKg(isoS,id,v){v=String(v).replace(',','.').trim();const l=L(isoS);l.kg[id]=v;if(v)S.lastKg[id]=v;save()}
 function bumpKg(isoS,id,dv){const inp=$('#kgIn');let v=parseFloat(String(inp.value).replace(',','.'))||0;v=Math.max(0,+(v+dv).toFixed(1));inp.value=v;setKg(isoS,id,v)}
-function tapItem(isoS,i,j){const l=L(isoS);l.items[i]=l.items[i]||{};l.items[i][j]=!l.items[i][j];save(false);const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc)}
+function tapItem(isoS,i,j){const l=L(isoS);l.items[i]=l.items[i]||{};l.items[i][j]=!l.items[i][j];save();const sc=window.scrollY;renderDay(isoS,'workout');window.scrollTo(0,sc)}
 function tapMeal(isoS,id){const m=S.meals[isoS]=S.meals[isoS]||{};m[id]=!m[id];const d=fromIso(isoS);if(mealCount(isoS)>=mealsFor(dayKey(d),gymDayFor(d)).length-1)(S.habits[isoS]=S.habits[isoS]||{}).diet=true;save();const sc=window.scrollY;renderDay(isoS,'meals');window.scrollTo(0,sc)}
 function setWater(isoS,n){S.water[isoS]=n;if(n>=12)(S.habits[isoS]=S.habits[isoS]||{}).water=true;save();const sc=window.scrollY;renderDay(isoS,'meals');window.scrollTo(0,sc)}
 
@@ -623,7 +652,8 @@ $('#tPlus').onclick=()=>{if(tH){tEnd+=15000;tTot+=15}};
 
 /* ================= GOAL PAGE ================= */
 const HABITS=[{id:'gym',n:'Gym / planned session done'},{id:'steps',n:'Steps target'},{id:'protein',n:'Protein 140 g'},{id:'diet',n:'Diet followed'},{id:'water',n:'Water 3–3.5 L'},{id:'sleep',n:'Sleep 7–8 hours'}];
-let mealDay=null;
+let mealDay=null, showAllW=false;
+function weekChange(){const t=iso(TODAY()), a=avg7(t), p=fromIso(t), b=avg7(iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()-7)));if(a===null||b===null)return '';const d=+(a-b).toFixed(1);return `<div class="banner ${d<=-0.5?'good':d<0?'info':'warn'}" style="margin-bottom:0">7-day average ${a} kg, ${d<0?'down '+(-d):d>0?'up '+d:'same as'} ${d===0?'':'kg '}vs last week${d<=-0.5?'. Good pace.':d<0?'. Moving the right way.':'. Check food, steps and sleep this week.'}</div>`}
 function renderGoal(tab){
   renderBar({title:'Overall goal',back:'#/'});
   const tabs=[['goal','Goal'],['diet','Diet'],['progress','Progress'],['recovery','Recovery'],['tracker','Tracker']];
@@ -635,7 +665,7 @@ function renderGoal(tab){
 function goalTab(){
   const w=weekOf(TODAY()), m=Math.min(monthOf(w),6), kg=latestKg();
   let h=`<div class="card"><h2>103 kg → 79 kg</h2><p class="muted">24 kg in 26 weeks is about 0.9 kg a week. That is hard but possible if you train every planned day and eat the plan. Some weeks will show nothing on the scale and the next will show 2 kg; judge the monthly trend. If 79 takes a few extra weeks, the app keeps going until you get there.</p>
-    <div class="stat3"><div><b>${kg.toFixed(1)}</b><span>now (kg)</span></div><div><b>${aimFor(w)}</b><span>aim this week</span></div><div><b>${(kg-GOAL_KG).toFixed(1)}</b><span>to go (kg)</span></div></div></div>
+    <div class="stat3"><div><b>${kg.toFixed(1)}</b><span>now (kg)</span></div><div><b>${aimOn(iso(TODAY()))}</b><span>plan for today</span></div><div><b>${(kg-GOAL_KG).toFixed(1)}</b><span>to go (kg)</span></div></div></div>
     <div class="banner warn"><b>Stop and get medical help</b> for chest pain or tightness, dizziness, fainting, or breathlessness far beyond the effort. Check with a doctor first if you have blood pressure, sugar, heart, knee or back problems.</div>
     <div class="sec-title">Six-month roadmap</div>`;
   MONTHS.forEach(x=>{h+=`<details class="month${x.m===m?' now':''}" ${x.m===m?'open':''}><summary><span class="mn">${x.m}</span><span class="grow" style="flex:1"><b>${x.phase}</b> · weeks ${x.w}<br><span class="muted small">Aim by month end: ${x.aim}</span></span>${x.m===m?'<span class="chip work">Now</span>':''}</summary>
@@ -680,11 +710,12 @@ function recTab(){
 function trackTab(){
   const t=TODAY(), tIso=iso(t), hb=S.habits[tIso]||{}, w=weekOf(t);
   const ws=[...S.weights].sort((a,b)=>a.d<b.d?1:-1);
-  let h=`<div class="card"><h3>Log weight</h3><p class="small muted">Monday morning, after the toilet, before food. Same scale, same spot.</p>
+  const ps=pathStatus();
+  let h=(ps?`<div class="banner ${ps.k}"><b>${ps.label}.</b> ${ps.tip}</div>`:'')+`<div class="card"><h3>Update weight</h3><p class="small muted">Update whenever you weigh. Same scale, morning, before food is most reliable. Weight jumps 0.5–1.5 kg day to day, so the app judges your path on the 7-day average once you have 3 weigh-ins in a week.</p>
     <div class="form"><label>Date<input type="date" id="wDate" value="${tIso}"></label><label>Weight (kg)<input inputmode="decimal" id="wKg" placeholder="e.g. 101.4"></label><label class="wide">Waist at navel (cm, optional)<input inputmode="decimal" id="wWaist" placeholder="e.g. 104"></label></div>
     <button class="btn full" style="margin-top:12px" onclick="addWeight()">Save weight</button></div>
-    <div class="card chart"><h3>Weight vs aim</h3><div id="chart"></div><div class="tiny muted">Blue line = your weigh-ins · dashed = aim to 79 kg</div></div>`;
-  if(ws.length){h+=`<div class="entries">${ws.map(x=>`<div class="entry"><div class="grow"><b>${x.kg.toFixed(1)} kg</b>${x.waist?` <span class="muted small">· waist ${x.waist} cm</span>`:''}<div class="tiny muted">${fmtDate(fromIso(x.d))} · week ${weekOf(fromIso(x.d))}</div></div><button class="x" aria-label="Delete" onclick="delWeight('${x.d}')">✕</button></div>`).join('')}</div>`}
+    <div class="card chart"><h3>Weight vs aim</h3><div id="chart"></div><div class="tiny muted">Dots = daily weigh-ins · blue line = 7-day average · dashed = aim to 79 kg</div>${weekChange()}</div>`;
+  if(ws.length){h+=`<div class="sec-title">Weigh-ins</div><div class="entries">${ws.slice(0,showAllW?999:10).map(x=>`<div class="entry"><div class="grow"><b>${x.kg.toFixed(1)} kg</b>${x.waist?` <span class="muted small">· waist ${x.waist} cm</span>`:''}<div class="tiny muted">${fmtDate(fromIso(x.d))} · week ${weekOf(fromIso(x.d))} · plan ${aimOn(x.d)} kg</div></div><span class="chip ${statusFor(x.d,x.kg).k==='good'?'done':statusFor(x.d,x.kg).k==='warn'?'warn':'bad'}">${statusFor(x.d,x.kg).t}</span><button class="x" aria-label="Delete" onclick="delWeight('${x.d}')">✕</button></div>`).join('')}</div>${ws.length>10&&!showAllW?`<button class="btn sec full" style="margin-top:8px" onclick="showAllW=true;renderGoal('tracker')">Show all ${ws.length}</button>`:''}`}
   h+=`<div class="sec-title">Habits today</div><div class="checks">${HABITS.map(x=>`<button class="check${hb[x.id]?' on':''}" onclick="tapHabit('${x.id}')"><span class="box">${IC.check}</span><span class="t"><b>${x.n}</b></span></button>`).join('')}</div>
     <div class="card"><h3>This week</h3><div class="hgrid"><span></span>${DAY_KEYS.map(k=>`<span class="h">${DAY_SHORT[k][0]}</span>`).join('')}
     ${HABITS.map(x=>`<span class="lbl">${x.n.split(' ')[0]}</span>${DAY_KEYS.map(k=>{const di=iso(dateFor(k,w));return `<i class="${(S.habits[di]||{})[x.id]?'on':''}"></i>`}).join('')}`).join('')}</div></div>
@@ -696,8 +727,9 @@ function trackTab(){
 }
 function drawChart(){
   const el=$('#chart');if(!el)return;
-  const ws=[...S.weights].sort((a,b)=>a.d<b.d?-1:1).map(x=>({w:weekOf(fromIso(x.d)),kg:x.kg}));
-  const maxW=Math.max(PLAN_WEEKS,...ws.map(x=>x.w)), lo=Math.min(GOAL_KG-3,...ws.map(x=>x.kg-1)), hi=Math.max(START_KG+1,...ws.map(x=>x.kg+1));
+  const wkF=d=>planWk(d);
+  const ws=sortedW().map(x=>({w:wkF(x.d),kg:x.kg,a:avg7(x.d)}));
+  const maxW=Math.max(PLAN_WEEKS,...ws.map(x=>Math.ceil(x.w))), lo=Math.min(GOAL_KG-3,...ws.map(x=>x.kg-1)), hi=Math.max(START_KG+1,...ws.map(x=>x.kg+1));
   const W=340,H=200,L0=34,R0=10,T0=10,B0=24, X=w=>L0+(w-1)/(maxW-1)*(W-L0-R0), Y=k=>T0+(hi-k)/(hi-lo)*(H-T0-B0);
   const css=getComputedStyle(document.documentElement), ink=css.getPropertyValue('--sub').trim(), grid=css.getPropertyValue('--line').trim(), acc=css.getPropertyValue('--acc').trim(), good=css.getPropertyValue('--good').trim();
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight chart">`;
@@ -705,16 +737,20 @@ function drawChart(){
   [1,4,8,12,16,20,24].filter(x=>x<=maxW).forEach(x=>s+=`<text x="${X(x)}" y="${H-8}" text-anchor="middle" font-size="10" fill="${ink}">w${x}</text>`);
   s+=`<line x1="${L0}" x2="${W-R0}" y1="${Y(GOAL_KG)}" y2="${Y(GOAL_KG)}" stroke="${good}" stroke-width="1.5"/><text x="${W-R0}" y="${Y(GOAL_KG)-4}" text-anchor="end" font-size="10" fill="${good}">79 goal</text>`;
   s+=`<polyline fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 4" points="${AIMS.map(([w,k])=>X(w)+','+Y(k)).join(' ')}"/>`;
-  if(ws.length){s+=`<polyline fill="none" stroke="${acc}" stroke-width="2.5" stroke-linejoin="round" points="${ws.map(p=>X(p.w)+','+Y(p.kg)).join(' ')}"/>`;ws.forEach(p=>s+=`<circle cx="${X(p.w)}" cy="${Y(p.kg)}" r="3.5" fill="${acc}"/>`)}
+  if(ws.length){ws.forEach(p=>s+=`<circle cx="${X(p.w)}" cy="${Y(p.kg)}" r="2.6" fill="${ink}" opacity=".55"/>`);s+=`<polyline fill="none" stroke="${acc}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" points="${ws.map(p=>X(p.w)+','+Y(p.a)).join(' ')}"/>`;const l=ws[ws.length-1];s+=`<circle cx="${X(l.w)}" cy="${Y(l.a)}" r="4.5" fill="${acc}"/>`}
   else s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="${ink}">Your first weigh-in will appear here</text>`;
   el.innerHTML=s+'</svg>';
 }
 function addWeight(){const d=$('#wDate').value, kg=parseFloat(String($('#wKg').value).replace(',','.')), wa=parseFloat(String($('#wWaist').value).replace(',','.'));
   if(!d||!(kg>30&&kg<250)){toast('Enter your weight in kg');return}
-  S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,kg:+kg.toFixed(1),waist:wa>0?+wa.toFixed(1):null});save();toast('Weight saved');renderGoal('tracker')}
+  S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,kg:+kg.toFixed(1),waist:wa>0?+wa.toFixed(1):null});save();{const st=statusFor(d,kg);toast('Saved · '+st.t)}renderGoal('tracker')}
 function delWeight(d){if(!confirmSoft('Delete this weigh-in?'))return;S.weights=S.weights.filter(x=>x.d!==d);save();renderGoal('tracker')}
 function tapHabit(id){const t=iso(TODAY());const h=S.habits[t]=S.habits[t]||{};h[id]=!h[id];save();const sc=window.scrollY;renderGoal('tracker');window.scrollTo(0,sc)}
 function confirmSoft(m){return window.confirm(m)}
+function nudgeW(dv){const i=$('#homeKg');let v=parseFloat(String(i.value||i.placeholder).replace(',','.'))||latestKg();i.value=(Math.round((v+dv)*10)/10).toFixed(1)}
+function saveHomeWeight(){const i=$('#homeKg');const kg=parseFloat(String(i.value).replace(',','.'));if(!(kg>30&&kg<250)){toast('Type your weight, e.g. '+latestKg().toFixed(1));i.focus();return}
+  const d=iso(TODAY());S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,kg:+kg.toFixed(1),waist:null});save();buzz();const ps=pathStatus();toast('Saved · '+(ps?ps.label:''));renderHome()}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 
 /* ================= INFO / SETTINGS ================= */
 function openInfo(){
@@ -726,7 +762,7 @@ function openInfo(){
    <li>On an exercise, tap each set circle when you finish it. The rest timer starts by itself and beeps when time is up.</li>
    <li>Write the weight you used. Next time it shows what you lifted, so you know when to add weight.</li>
    <li><b>Meals</b> (on each day) is your trainer's timetable. Tick meals and water glasses as you go.</li>
-   <li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker. Log your weight every Monday.</li>
+   <li>Update your weight on Home whenever you weigh. Every value is kept, and the app tells you if you are on track, ahead or behind the path to 79 kg.</li><li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker with your full weight history and chart.</li>
    <li>On your phone, use “Add to Home Screen” to open it like an app. It works offline in the gym.</li></ol></div>
   <div class="card small"><h3>Which plan</h3><p class="muted">Auto uses the trainer's Level 1 for weeks 1–8, then the months 3–6 plan. Switch early if your trainer moves you up.</p>
    <div class="seg">${[['auto','Auto'],['L1','Level 1'],['P2','Months 3–6']].map(([k,n])=>`<button class="${S.planMode===k?'on':''}" onclick="setPlan('${k}')">${n}</button>`).join('')}</div></div>
@@ -751,29 +787,46 @@ function resetAll(){if(!confirm('Delete all progress on this device? This cannot
 let syncT=null, syncState='';
 function syncLine(){const sy=S.sync;if(!sy.token)return `<p class="tiny muted" style="text-align:center;margin:18px 0">Progress saved on this device. <button class="btn sec sm" onclick="openInfo()">Save to GitHub</button></p>`;
   return `<p class="tiny muted" style="text-align:center;margin:18px 0">${IC.sync.replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} GitHub: ${esc(sy.owner)}/${esc(sy.repo)} · ${syncState||'connected'} <button class="btn sec sm" onclick="syncNow(true)">Sync now</button></p>`}
-function queueSync(){if(!S.sync.token)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),2500)}
+let dirty=false;
+function queueSync(){if(!S.sync.token)return;dirty=true;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),12000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty){clearTimeout(syncT);syncNow(false)}});
+const DATA_KEYS=['weights','log','lastKg','habits','meals','water','planMode'];
+const MAP_KEYS=['log','lastKg','habits','meals','water'];
+function stable(o){if(Array.isArray(o))return '['+o.map(stable).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}';return JSON.stringify(o)}
+function pick(o){const r={};DATA_KEYS.forEach(k=>r[k]=o[k]===undefined?BLANK[k]:o[k]);return r}
+function mergeState(a,b){const nw=(a.updated||0)>=(b.updated||0)?a:b, ol=nw===a?b:a, out=Object.assign({},ol,nw);
+  MAP_KEYS.forEach(k=>out[k]=Object.assign({},ol[k]||{},nw[k]||{}));
+  const wm={};(ol.weights||[]).forEach(x=>wm[x.d]=x);(nw.weights||[]).forEach(x=>wm[x.d]=x);out.weights=Object.values(wm).sort((x,y)=>x.d<y.d?-1:1);
+  out.updated=Math.max(a.updated||0,b.updated||0);return out}
 const b64e=s=>btoa(unescape(encodeURIComponent(s))), b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 function ghUrl(){const sy=S.sync;return `https://api.github.com/repos/${encodeURIComponent(sy.owner)}/${encodeURIComponent(sy.repo)}/contents/${sy.path.split('/').map(encodeURIComponent).join('/')}`}
 function ghHead(){return {'Authorization':'Bearer '+S.sync.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
-function publicState(){const o=JSON.parse(JSON.stringify(S));delete o.sync;delete o.theme;
+function publicState(){const o=JSON.parse(JSON.stringify(S));delete o.sync;delete o.theme;o.v=1;
   o.summary={startKg:START_KG,goalKg:GOAL_KG,latestKg:latestKg(),week:weekOf(TODAY()),sessionsDone:Object.values(S.log).filter(x=>x.fin).length,lastUpdated:new Date(S.updated||Date.now()).toISOString()};return o}
+let syncing=null;
 async function syncNow(manual){
-  if(!S.sync.token)return; if(!navigator.onLine){syncState='offline, will retry';if(manual)toast('Offline. Will sync later.');return}
+  if(!S.sync.token)return; if(syncing){if(manual)toast('Syncing…');return syncing}
+  syncing=syncInner(manual).finally(()=>syncing=null);return syncing}
+async function syncInner(manual){ if(!navigator.onLine){syncState='offline, will retry';if(manual)toast('Offline. Will sync later.');return}
   try{
     syncState='syncing…';
     let sha=null, remote=null;
     const g=await fetch(ghUrl()+'?t='+Date.now(),{headers:ghHead(),cache:'no-store'});
     if(g.status===200){const j=await g.json();sha=j.sha;try{remote=JSON.parse(b64d(j.content))}catch(e){}}
     else if(g.status!==404) throw new Error('GitHub said '+g.status+(g.status===401?' (check the token)':g.status===404?' (check user/repo)':''));
-    if(remote && (remote.updated||0)>(S.updated||0)){
-      const keep={sync:S.sync,theme:S.theme};S=Object.assign({},BLANK,remote,keep);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-      syncState='up to date';if(manual)toast('Loaded newer progress from GitHub');route();return;
+    let pulled=false;
+    if(remote){
+      const merged=mergeState(S,remote), keep={sync:S.sync,theme:S.theme};
+      pulled = stable(pick(merged))!==stable(pick(S));
+      S=Object.assign({},BLANK,merged,keep);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      if(pulled) route();
+      if(stable(pick(S))===stable(pick(remote))){dirty=false;syncState='up to date';if(manual)toast(pulled?'Loaded your progress from GitHub':'Already up to date');return}
     }
-    if(remote && (remote.updated||0)===(S.updated||0)){syncState='up to date';if(manual)toast('Already up to date');return}
+    if(!S.updated)S.updated=Date.now();
     const body={message:'Progress '+iso(TODAY())+' · '+latestKg().toFixed(1)+' kg',content:b64e(JSON.stringify(publicState(),null,1))};if(sha)body.sha=sha;
     const p=await fetch(ghUrl(),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHead()),body:JSON.stringify(body)});
     if(!p.ok) throw new Error('GitHub said '+p.status+(p.status===404||p.status===403?' (token needs Contents: read and write on this repo)':''));
-    syncState='saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});if(manual)toast('Saved to GitHub');
+    dirty=false;syncState='saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});if(manual)toast('Saved to GitHub');if(location.hash===''||location.hash==='#/')renderHome();
   }catch(e){syncState='not synced';if(manual)toast(e.message||'Sync failed')}
 }
 function saveSync(){S.sync.owner=$('#syO').value.trim();S.sync.repo=$('#syR').value.trim();S.sync.token=$('#syT').value.trim();
