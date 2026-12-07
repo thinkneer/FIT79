@@ -1,11 +1,13 @@
 # FIT79 · Road to 79 kg
 
-A simple phone app for my gym and diet plan: **103 kg → 79 kg**, starting 3 December 2026 at Infinity Avenger Fitness Gym.
+A simple phone app for my gym and diet plan: **103 kg → 79 kg**, starting 3 December 2026 at Infinity Avenger Fitness Gym. It also has a **Female · 65 kg** profile with its own plan and data.
 
 Open the app: **https://thinkneer.github.io/FIT79/** (once GitHub Pages is switched on, see below).
 
 ## What it does
 
+- **Profiles:** the first screen asks Male · 79 kg or Female · 65 kg; switch any time from the button on Home. Each profile keeps its own weights, workouts and meals, and saves to its own file (`progress.json` / `progress-female.json`).
+- **Week (male):** Mon upper, Tue lower, Wed upper, Thu lower, **Fri complete rest**, **Sat cricket day**, Sun cardio and abs (months 3–6: recovery and shadow-bowling technique).
 - **Home** shows this week, Monday to Sunday. Today has a blue border. Tap a day to open it.
 - **Every session** starts with a quick tennis-elbow check (0–10) and adjusts the advice on sore days. Every gripping exercise shows an elbow-safe tip, and a 3-stage elbow rehab routine is built in.
 - **Fast bowler:** every session carries short blocks for core, rotation, hamstrings (Nordics), groin (Copenhagen), calves, shoulder and, from month 3, jumps. **Saturday is cricket day**: bowling that builds about 15% a week with a ball counter, and running that goes walk → run-walk → strides → sprints → repeat-sprint overs. Overall goal → **Bowler** shows the balls-per-week chart and elbow trend.
@@ -39,7 +41,8 @@ After that the app saves `progress.json` to the repo in batches while you use it
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole app (one file, no database, no outside libraries) |
-| `progress.json` | My progress: weigh-ins, finished sessions, weights lifted, meals, water, habits. Written by the app |
+| `progress.json` | Male progress: weigh-ins, finished sessions, weights lifted, meals, water, habits, elbow checks, balls bowled. Written by the app |
+| `progress-female.json` | Female progress (created the first time that profile saves) |
 | `docs/PLAN.md` | The plan in plain text: goal, weekly timetable, diet, rules |
 | `trainer/` | The trainer's original Level 1 workout and diet sheets |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Offline support and the home-screen icon |

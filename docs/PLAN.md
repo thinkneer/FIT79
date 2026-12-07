@@ -1,4 +1,4 @@
-# FIT79 plan · 103 kg → 79 kg
+# FIT79 plan · 103 kg → 79 kg (male profile)
 
 The app (`index.html`) is the working version of this plan. This page is the same plan in plain text.
 
@@ -23,15 +23,15 @@ The app (`index.html`) is the working version of this plan. This page is the sam
 
 | Day | Months 1–2 (trainer Level 1) | Months 3–6 |
 | --- | --- | --- |
-| Monday | Lower Body (trainer Day 2) | Lower 1 |
-| Tuesday | Upper Body (trainer Day 1) | Upper 1 |
-| Wednesday | Cardio and Abs (trainer Day 3) + bowler core | Bowling skills (easy): technique, strides, mobility |
+| Monday | Upper Body (trainer Day 1) | Upper 1 |
+| Tuesday | Lower Body (trainer Day 2) | Lower 1 |
+| Wednesday | Upper Body (trainer Day 1) | Upper 2 |
 | Thursday | Lower Body (trainer Day 2) | Lower 2 |
-| Friday | Upper Body (trainer Day 1) | Upper 2 |
+| Friday | Complete rest | Complete rest |
 | Saturday | Cricket day: bowling + running | Cricket day: bowling + running |
-| Sunday | Complete rest | Complete rest |
+| Sunday | Cardio and Abs (trainer Day 3) + bowler core | Recovery and technique: easy walk, mobility, shadow bowling (no balls) |
 
-Lower-body days are kept away from Saturday so the legs are fresh to bowl.
+Thursday's lower-body day is followed by Friday's rest, so the legs are fresh to bowl on Saturday. Sunday stays easy after cricket.
 
 Every session: elbow check (0–10) → warm-up (10 min cardio, mobility, bowler mobility) → exercises → fast-bowler block → elbow routine → cool-down with forearm stretch.
 
@@ -74,7 +74,7 @@ Rest 60–90 s between sets. Start at 15 reps; when all 3 sets reach the top num
 | Shoulder care | Band external rotation, Y-T-W raises, push-up plus | Upper days |
 | Hamstrings, groin, calves | Slow-lowering leg curl (month 1) → Nordic hamstring lowers; Copenhagen plank; single-leg calf raise; band walks | Lower days |
 | Jumps (month 3+, only under ~96 kg, pain-free knees) | Pogo hops → low box jumps → lateral bound and stick | Lower days, first after warm-up |
-| Core and rotation | Pallof press, dead bug, cable woodchop → med-ball rotational throws and slams | Wednesday, Saturday |
+| Core and rotation | Pallof press, dead bug, cable woodchop → med-ball rotational throws and slams | Sunday (months 1–2), Saturday |
 
 ## Cricket day (Saturday)
 
@@ -85,7 +85,7 @@ Bowling builds about 10–15% a week; never bowl 3 days in a row; stop if the lo
 | 1–2 | Shadow bowling only, 3 × 6 at 50–60% |
 | 3–4 | 2 overs at 60–70% |
 | 5–8 | 3–5 overs at 70–80% (week 8: 2 easy overs) |
-| 9–12 | 5–6 overs at 80% + Wednesday technique session |
+| 9–12 | 5–6 overs at 80% (Sundays: shadow-bowling technique, no balls) |
 | 13–16 | 6–7 overs at 80–90% (week 16: 3 easy overs) |
 | 17–20 | Two spells of 4 overs |
 | 21–26 | Two spells of 5 overs at match pace (week 24: 4 easy overs) |
@@ -108,8 +108,8 @@ Elbow check (0–10) at the start of every session. 0–3: normal. 4–5: straps
 | Weeks | Routine |
 | --- | --- |
 | 1–2 | Still holds (isometric wrist extension) 5 × 30–45 s, every training day |
-| 3–8 | Slow wrist lowering 3 × 15, forearm rotation 3 × 15, gentle grip 2 × 20: Tue, Fri, Sat |
-| 9+ | Heavy slow wrist extension 3 × 8–12, forearm rotation, farmer carries: Tue, Fri, Sat |
+| 3–8 | Slow wrist lowering 3 × 15, forearm rotation 3 × 15, gentle grip 2 × 20: Mon, Wed, Sat |
+| 9+ | Heavy slow wrist extension 3 × 8–12, forearm rotation, farmer carries: Mon, Wed, Sat |
 
 Pain up to 3/10 during exercise is fine if it is no worse the next morning. Use lifting straps or a neutral grip on pulldowns, rows and deadlifts. See a physiotherapist if no better after 6–8 weeks, if it wakes you at night, or with numbness or tingling.
 
@@ -140,3 +140,11 @@ The exact meal for each day of the week is in the app (each day → **Meals**, o
 - Update your weight whenever you weigh (morning, after the toilet, before food is most reliable). The app compares it with the path to 79 kg and says on track, ahead or behind. Judge the trend, not one day.
 - Ease off if 2 or more of these last over 3 days: morning heart rate 5+ beats higher, poor sleep, strength dropping, soreness over 72 hours, joint pain getting worse.
 - Stop and get medical help for chest pain, dizziness, fainting, or breathlessness far beyond the effort.
+
+## Female profile · goal 65 kg
+
+Same app, chosen on the first screen; its data saves to `progress-female.json`. Starting weight and date are entered on first open and the path to 65 kg is worked out from them.
+
+- **Week:** Mon and Wed upper body, Tue and Thu lower body, Fri complete rest, Sat easy walk and stretching, Sun cardio and abs (months 3–6: Sun cardio). No cricket, bowler or elbow work.
+- **Food:** the same timetable with smaller portions: about 1,500 kcal and 100 g protein a day (1 chapati, 100 g chicken or fish, 2 eggs, 1 banana before training), 2 tsp oil, 2.5–3 L water. Never below 1,200 kcal on gym days.
+- Check with a doctor first if pregnant, recently had a baby, or with a medical condition.
