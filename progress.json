@@ -1,12 +1,28 @@
 {
  "v": 1,
- "updated": 0,
+ "updated": 1797261344958,
  "weights": [],
  "log": {},
  "lastKg": {},
  "habits": {},
  "meals": {},
  "water": {},
+ "elbow": {},
+ "balls": {},
  "planMode": "auto",
- "summary": { "startKg": 103, "goalKg": 79, "latestKg": 103, "week": 1, "sessionsDone": 0, "lastUpdated": "2026-12-03T00:00:00.000Z" }
+ "profile": {
+  "sex": "m",
+  "label": "Male",
+  "startKg": 103,
+  "goalKg": 79,
+  "startIso": "2026-12-03"
+ },
+ "summary": {
+  "startKg": 103,
+  "goalKg": 79,
+  "latestKg": 103,
+  "week": 3,
+  "sessionsDone": 0,
+  "lastUpdated": "2026-12-14T15:15:44.958Z"
+ }
 }
