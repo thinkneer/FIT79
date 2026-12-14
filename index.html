@@ -476,7 +476,8 @@ let G=(()=>{try{return JSON.parse(localStorage.getItem(GKEY))||null}catch(e){ret
 if(!G){let old={};try{old=JSON.parse(localStorage.getItem('roadto79.v1'))||{}}catch(e){}
   G={profile:(old.weights&&old.weights.length)||(old.log&&Object.keys(old.log).length)?'m':null,theme:old.theme||null,sync:Object.assign({},BLANK.sync,old.sync||{})}}
 G.sync=Object.assign({},BLANK.sync,G.sync||{});
-const curP=()=>G.profile||'m';
+G.profile='m';  // male plan only; the women's plan lives in FIT59
+const curP=()=>'m';
 let KEY=KEYS[curP()];
 function loadS(p){let s;try{s=Object.assign({},BLANK,JSON.parse(localStorage.getItem(KEYS[p]))||{})}catch(e){s=Object.assign({},BLANK)}
   ['elbow','balls','log','lastKg','habits','meals','water'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')s[k]={}});if(!Array.isArray(s.weights))s.weights=[];
@@ -672,8 +673,6 @@ function renderBar(o){curBar=o;const dark=document.documentElement.dataset.theme
   `<h1>${esc(o.title||'')}</h1><button class="ibtn" aria-label="Help and settings" onclick="openInfo()">${IC.info}</button><button class="ibtn" aria-label="Day or night" onclick="toggleTheme()">${dark?IC.sun:IC.moon}</button>`}
 function go(h){location.hash=h}
 function route(){stopTimer(true);const h=location.hash.replace(/^#\/?/,'').split('/');
-  if(!G.profile||h[0]==='profiles'){renderProfiles();window.scrollTo(0,0);return}
-  if(SEX==='f'&&!(S.profile&&S.profile.startKg)){renderSetup();window.scrollTo(0,0);return}
   if(h[0]==='day'&&h[1])renderDay(h[1],h[2]||'workout');
   else if(h[0]==='goal')renderGoal(h[1]||'goal');
   else renderHome();
@@ -682,8 +681,6 @@ window.addEventListener('hashchange',route);
 
 /* ================= HOME ================= */
 function renderHome(){
-  if(!G.profile) return renderProfiles();
-  if(SEX==='f'&&!(S.profile&&S.profile.startKg)) return renderSetup();
   renderBar({title:'Road to '+GOAL_KG+' kg'});
   const t=TODAY(), w=weekOf(t), m=monthOf(w), ph=phaseOf(w), kg=latestKg(), lost=+(START_KG-kg).toFixed(1), pct=Math.max(0,Math.min(100,lost/(START_KG-GOAL_KG)*100));
   const aim=aimFor(w), tIso=iso(t), tk=dayKey(t), sid=WEEKPLAN[ph][tk], ses=SESS[sid], st=dayStatus(tIso), steps=buildSteps(t);
@@ -691,8 +688,7 @@ function renderHome(){
   const reached = kg<=GOAL_KG; const a7=avg7();
   let h=`<div class="fade">`;
   h+=`<div class="card hero">
-    <div class="row"><div class="grow"><b>${w<=PLAN_WEEKS?`Week ${w} of ${PLAN_WEEKS}`:`Week ${w} · past the plan`}</b><div class="muted small">Month ${Math.min(m,6)} · ${MONTHS[Math.min(m,6)-1].phase}${isDeload(w)?' · Deload week':''}</div></div>
-    <button class="chip" style="background:rgba(255,255,255,.22);color:#fff;border:0;min-height:32px;cursor:pointer" onclick="go('#/profiles')" aria-label="Switch profile">${SEX==='f'?'Female':'Male'} · ${GOAL_KG} ⇄</button></div><div class="muted tiny" style="margin-top:2px">${planLbl(ph)}</div>
+    <div class="row"><div class="grow"><b>${w<=PLAN_WEEKS?`Week ${w} of ${PLAN_WEEKS}`:`Week ${w} · past the plan`}</b><div class="muted small">Month ${Math.min(m,6)} · ${MONTHS[Math.min(m,6)-1].phase}${isDeload(w)?' · Deload week':''}</div></div></div><div class="muted tiny" style="margin-top:2px">${planLbl(ph)}</div>
     <div class="kg-row"><div><div class="muted tiny">NOW</div><b>${kg.toFixed(1)}</b> kg</div><div style="text-align:center"><div class="muted tiny">LOST</div><b>${lost>0?lost:0}</b> kg</div><div style="text-align:right"><div class="muted tiny">GOAL</div><b>${GOAL_KG}</b> kg</div></div>
     <div class="track"><i style="width:${pct}%"></i></div>
     <div class="muted tiny" style="margin-top:6px">${reached?'Goal reached. Hold it: keep training 3–4 days a week and eat the same way.':`Plan says ${aimOn(tIso)} kg today · ${(kg-GOAL_KG).toFixed(1)} kg to go`}</div>
@@ -726,7 +722,7 @@ function renderHome(){
     <button class="qbtn" onclick="go('#/goal/tracker')"><span>Log weight</span><b>${kg.toFixed(1)} kg</b></button>
     <button class="qbtn" onclick="go('#/goal/tracker')"><span>Habits today</span><b>${hc}/${HABITS.length}</b></button>
   </div>`;
-  if(!S.sync.token && !S.sync.later) h=h.replace('<div class="fade">',`<div class="fade"><div class="card" style="margin-top:14px;border:2px solid var(--acc)"><h3>${IC.sync.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;color:var(--acc)"')} Save everything to your repo</h3><p class="small muted">One-time step on this device: paste your GitHub key and every workout, weight and meal saves to thinkneer/FIT79 automatically (both profiles).</p><div class="row"><button class="btn grow" onclick="openInfo();setTimeout(()=>{const e=document.getElementById('syT');e&&e.scrollIntoView({block:'center'});e&&e.focus()},150)">Connect now</button><button class="btn sec" onclick="S.sync.later=1;save(false);renderHome()">Later</button></div></div>`);
+  if(!S.sync.token && !S.sync.later) h=h.replace('<div class="fade">',`<div class="fade"><div class="card" style="margin-top:14px;border:2px solid var(--acc)"><h3>${IC.sync.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px;color:var(--acc)"')} Save everything to your repo</h3><p class="small muted">One-time step on this device: paste your GitHub key and every workout, weight and meal saves to thinkneer/FIT79 automatically.</p><div class="row"><button class="btn grow" onclick="openInfo();setTimeout(()=>{const e=document.getElementById('syT');e&&e.scrollIntoView({block:'center'});e&&e.focus()},150)">Connect now</button><button class="btn sec" onclick="S.sync.later=1;save(false);renderHome()">Later</button></div></div>`);
   h+=syncLine()+`</div>`;
   $('#view').innerHTML=h;
 }
@@ -1028,13 +1024,13 @@ function openInfo(){
    <li>On an exercise, tap each set circle when you finish it. The rest timer starts by itself and beeps when time is up.</li>
    <li>Write the weight you used. Next time it shows what you lifted, so you know when to add weight.</li>
    <li><b>Meals</b> (on each day) is your trainer's timetable. Tick meals and water glasses as you go.</li>
-   ${SEX==='m'?'<li>Every session starts with a quick <b>elbow check</b> (0–10). On sore days the app tells you what to swap.</li><li><b>Saturday is cricket day</b>: bowling with a ball counter and running that builds month by month. If you only have the gym, use the shadow-bowling option.</li>':''}<li>Update your weight on Home whenever you weigh. Every value is kept, and the app tells you if you are on track, ahead or behind the path to ${GOAL_KG} kg.</li><li>Two profiles (Male · 79 kg, Female · 65 kg) each keep their own data. Switch with the profile button on Home.</li><li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker with your full weight history and chart.</li>
+   ${SEX==='m'?'<li>Every session starts with a quick <b>elbow check</b> (0–10). On sore days the app tells you what to swap.</li><li><b>Saturday is cricket day</b>: bowling with a ball counter and running that builds month by month. If you only have the gym, use the shadow-bowling option.</li>':''}<li>Update your weight on Home whenever you weigh. Every value is kept, and the app tells you if you are on track, ahead or behind the path to ${GOAL_KG} kg.</li><li><b>Overall goal</b> holds the roadmap, diet rules, progress rules, recovery and the tracker with your full weight history and chart.</li>
    <li>On your phone, use “Add to Home Screen” to open it like an app. It works offline in the gym.</li></ol></div>
-  <div class="card small"><h3>Profile</h3><div class="row"><span class="grow">${SEX==='f'?'Female':'Male'} · goal ${GOAL_KG} kg</span><button class="btn sec sm" onclick="closeInfo();go('#/profiles')">Switch</button></div></div>
+  
   <div class="card small"><h3>Which plan</h3><p class="muted">Auto uses Level 1 for weeks 1–8, then the months 3–6 plan. Switch early if your trainer moves you up.</p>
    <div class="seg">${[['auto','Auto'],['L1','Level 1'],['P2','Months 3–6']].map(([k,n])=>`<button class="${S.planMode===k?'on':''}" onclick="setPlan('${k}')">${n}</button>`).join('')}</div></div>
   <div class="card small"><h3>${IC.sync.replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} Save progress to GitHub</h3>
-   <p class="muted">Progress loads from the repo automatically. Connect once on this device to also save it there (this profile saves to <code>${esc(S.sync.path)}</code>). One key works for both profiles.</p>
+   <p class="muted">Progress loads from the repo automatically. Connect once on this device to also save it there (to <code>${esc(S.sync.path)}</code>).</p>
    <div class="form"><label>GitHub user<input id="syO" value="${esc(sy.owner)}" placeholder="thinkneer" autocapitalize="off"></label><label>Repo<input id="syR" value="${esc(sy.repo)}" placeholder="FIT79" autocapitalize="off"></label>
    <label class="wide">Token (fine-grained, this repo only, Contents: read and write)<input id="syT" type="password" value="${esc(sy.token)}" placeholder="github_pat_…" autocapitalize="off"></label></div>
    <div class="row" style="margin-top:10px"><button class="btn grow" onclick="saveSync()">Connect and sync</button>${sy.token?'<button class="btn sec" onclick="clearSync()">Disconnect</button>':''}</div>
